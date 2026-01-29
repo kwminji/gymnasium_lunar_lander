@@ -3,3 +3,4 @@ gymnasium[accept-rom-license, box2d]
 openai
 pyyaml
 imageio
+opencv-python

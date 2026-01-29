@@ -1,0 +1,36 @@
+agent:
+  action_rate: 1
+  control_agent:
+    history: 3
+    max_tokens: 516
+    model: openai/gpt-oss-20b
+    reasoning_effort: null
+    temperature: 0.0
+  perception_agent:
+    history: 3
+    max_tokens: 1024
+    model: google/gemini-2.5-flash-lite
+    temperature: 0.0
+    use_image_only: false
+  planning_agent:
+    history: 5
+    max_tokens: 1024
+    model: openai/gpt-oss-120b
+    reasoning_effort: null
+    temperature: 0.0
+  use_3agent: true
+  use_multi_agent: false
+environment:
+  kwargs: null
+  name: LunarLanderLLM-v3
+experiment:
+  gif_fps: 30
+  name: lunar_3agent_perception_planning_control
+  num_runs: 3
+  parent: experiments
+  save_gif: true
+  seed: 42
+  show_window: false
+  use_datetime: true
+  verbose: true
+seed: 3

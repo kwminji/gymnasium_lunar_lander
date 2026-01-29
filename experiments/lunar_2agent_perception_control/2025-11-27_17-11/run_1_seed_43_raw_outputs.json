@@ -1,0 +1,642 @@
+{
+    "1": {
+        "perception_reflection": "Near center stable coast",
+        "perception_action": 0,
+        "control_reflection": "Accept stable near center",
+        "control_action": 0,
+        "reflection": "Accept stable near center",
+        "action": 0
+    },
+    "2": {
+        "perception_reflection": "Descent too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "3": {
+        "perception_reflection": "Descent slowed use main",
+        "perception_action": 2,
+        "control_reflection": "Descent not fast, coast",
+        "control_action": 0,
+        "reflection": "Descent not fast, coast",
+        "action": 0
+    },
+    "4": {
+        "perception_reflection": "Descent too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "5": {
+        "perception_reflection": "Descent too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "6": {
+        "perception_reflection": "Descent too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "7": {
+        "perception_reflection": "Descent too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "8": {
+        "perception_reflection": "Descent too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Missing info, default to coast",
+        "control_action": 0,
+        "reflection": "Missing info, default to coast",
+        "action": 0
+    },
+    "9": {
+        "perception_reflection": "Descent too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "10": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Missing state data, default coast",
+        "control_action": 0,
+        "reflection": "Missing state data, default coast",
+        "action": 0
+    },
+    "11": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Missing state data, coast",
+        "control_action": 0,
+        "reflection": "Missing state data, coast",
+        "action": 0
+    },
+    "12": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "13": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "14": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "15": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Missing info, cannot verify",
+        "control_action": 0,
+        "reflection": "Missing info, cannot verify",
+        "action": 0
+    },
+    "16": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data",
+        "control_action": 0,
+        "reflection": "Insufficient data",
+        "action": 0
+    },
+    "17": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "18": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "19": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "20": {
+        "perception_reflection": "Landing too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "21": {
+        "perception_reflection": "Landing too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "22": {
+        "perception_reflection": "Landing too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, accept",
+        "control_action": 2,
+        "reflection": "Insufficient data, accept",
+        "action": 2
+    },
+    "23": {
+        "perception_reflection": "Landing too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "24": {
+        "perception_reflection": "Landing too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "25": {
+        "perception_reflection": "Landing too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "26": {
+        "perception_reflection": "Landing too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "27": {
+        "perception_reflection": "Landing too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "28": {
+        "perception_reflection": "Landing slightly fast use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, avoid main",
+        "control_action": 0,
+        "reflection": "Insufficient data, avoid main",
+        "action": 0
+    },
+    "29": {
+        "perception_reflection": "Landing slightly fast use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, avoid main",
+        "control_action": 0,
+        "reflection": "Insufficient data, avoid main",
+        "action": 0
+    },
+    "30": {
+        "perception_reflection": "Descent too fast use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "31": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "32": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data",
+        "control_action": 0,
+        "reflection": "Insufficient data",
+        "action": 0
+    },
+    "33": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Fast descent, main engine",
+        "control_action": 2,
+        "reflection": "Fast descent, main engine",
+        "action": 2
+    },
+    "34": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data to decide",
+        "control_action": 0,
+        "reflection": "Insufficient data to decide",
+        "action": 0
+    },
+    "35": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Missing state, default coast",
+        "control_action": 0,
+        "reflection": "Missing state, default coast",
+        "action": 0
+    },
+    "36": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Missing state data",
+        "control_action": 0,
+        "reflection": "Missing state data",
+        "action": 0
+    },
+    "37": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "38": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "39": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "40": {
+        "perception_reflection": "Keep using main engine",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "41": {
+        "perception_reflection": "Keep using main engine",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "42": {
+        "perception_reflection": "Keep using main engine",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "43": {
+        "perception_reflection": "Keep using main engine",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "44": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "45": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Missing data, default coast",
+        "control_action": 0,
+        "reflection": "Missing data, default coast",
+        "action": 0
+    },
+    "46": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "47": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "48": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "49": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "50": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "51": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data",
+        "control_action": 0,
+        "reflection": "Insufficient data",
+        "action": 0
+    },
+    "52": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "53": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "54": {
+        "perception_reflection": "Fast descent still use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "55": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "56": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "57": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "58": {
+        "perception_reflection": "Fast descent and shallow angle use main",
+        "perception_action": 2,
+        "control_reflection": "Altitude unknown, avoid main",
+        "control_action": 0,
+        "reflection": "Altitude unknown, avoid main",
+        "action": 0
+    },
+    "59": {
+        "perception_reflection": "Fast descent and mild tilt, use main",
+        "perception_action": 2,
+        "control_reflection": "Altitude unknown, avoid main",
+        "control_action": 0,
+        "reflection": "Altitude unknown, avoid main",
+        "action": 0
+    },
+    "60": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Altitude unknown, avoid main",
+        "control_action": 0,
+        "reflection": "Altitude unknown, avoid main",
+        "action": 0
+    },
+    "61": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, avoid main",
+        "control_action": 0,
+        "reflection": "Insufficient data, avoid main",
+        "action": 0
+    },
+    "62": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, avoid main",
+        "control_action": 0,
+        "reflection": "Insufficient data, avoid main",
+        "action": 0
+    },
+    "63": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, do nothing",
+        "control_action": 0,
+        "reflection": "Insufficient data, do nothing",
+        "action": 0
+    },
+    "64": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, cannot verify",
+        "control_action": 0,
+        "reflection": "Insufficient data, cannot verify",
+        "action": 0
+    },
+    "65": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data",
+        "control_action": 0,
+        "reflection": "Insufficient data",
+        "action": 0
+    },
+    "66": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "67": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Missing\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0... ... ... ... ... ... ... ... ...",
+        "control_action": 2,
+        "reflection": "Missing\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0... ... ... ... ... ... ... ... ...",
+        "action": 2
+    },
+    "68": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Fast descent, use main",
+        "control_action": 2,
+        "reflection": "Fast descent, use main",
+        "action": 2
+    },
+    "69": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Fast descent use main",
+        "control_action": 2,
+        "reflection": "Fast descent use main",
+        "action": 2
+    },
+    "70": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "71": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "72": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "73": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "74": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "75": {
+        "perception_reflection": "Extremely fast descent",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "76": {
+        "perception_reflection": "Extremely fast descent",
+        "perception_action": 2,
+        "control_reflection": "Accept fast descent main",
+        "control_action": 2,
+        "reflection": "Accept fast descent main",
+        "action": 2
+    },
+    "77": {
+        "perception_reflection": "Extremely fast descent",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "78": {
+        "perception_reflection": "Fast descent, moderate angle, left of center",
+        "perception_action": 2,
+        "control_reflection": "Fast descent, use main engine",
+        "control_action": 2,
+        "reflection": "Fast descent, use main engine",
+        "action": 2
+    },
+    "79": {
+        "perception_reflection": "Fast descent, moderate angle, left of center",
+        "perception_action": 2,
+        "control_reflection": "Override, use right engine",
+        "control_action": 3,
+        "reflection": "Override, use right engine",
+        "action": 3
+    },
+    "80": {
+        "perception_reflection": "Fast descent, moderate angle, left of center but improving",
+        "perception_action": 2,
+        "control_reflection": "Override, use right engine",
+        "control_action": 3,
+        "reflection": "Override, use right engine",
+        "action": 3
+    }
+}
