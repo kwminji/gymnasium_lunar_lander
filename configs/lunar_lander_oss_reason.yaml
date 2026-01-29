@@ -1,0 +1,21 @@
+agent:
+  backend: 'openai'
+  model: 'openai/gpt-oss-120b'
+  temperature: 0.0            
+  history: 5                    
+  action_rate: 1              
+  max_tokens: 2048             
+  reasoning_effort: high        
+
+environment:
+  name: 'LunarLanderLLM-v3'
+  kwargs: null                  
+
+experiment:
+  parent: 'experiments'
+  name: 'lunar_oss_reason_cot'     
+  use_datetime: true         
+  seed: 42                    
+  save_gif: true              
+  num_runs: 20                 
+  verbose: true               

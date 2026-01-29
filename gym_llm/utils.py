@@ -6,6 +6,7 @@ import imageio
 from datetime import datetime
 import gym_llm
 import json
+import cv2
 
 from gym_llm.logger import get_logger, EmptyLogger
 
@@ -58,6 +59,7 @@ def run_experiment(config):
     seed = exp_config.get('seed', 0)
     num_runs = exp_config.get('num_runs', 1)
     save_gif = exp_config.get('save_gif', False)
+    show_window = exp_config.get('show_window', False)
     gif_fps = exp_config.get('gif_fps', 30)
     verbose = exp_config.get('verbose', False)
 
@@ -77,6 +79,14 @@ def run_experiment(config):
     total_rewards = []
     total_steps = []
 
+    # Create rendering folder if save_gif is enabled
+    if save_gif:
+        rendering_path = exp_save_path / 'rendering'
+        rendering_path.mkdir(parents=True, exist_ok=True)
+
+    # Check if we need to use VLM (vision-based)
+    use_vlm = config.get('agent', {}).get('backend', '') == 'openrouter_vlm'
+
     for i in range(num_runs):
         obs, _ = env.reset(seed=seed)
         agent.reset(seed=seed)
@@ -86,16 +96,36 @@ def run_experiment(config):
         done = False
         total_reward = 0
         num_steps = 0
+        reward = 0  # Initialize reward for first step
 
         imgs = []
         raw_outputs = {}
 
         while not done:
-            raw_output, action = agent.get_action(obs)
+            # For VLM, we need to get the frame before calling get_action
+            if use_vlm or save_gif:
+                frame = env.render()
+            else:
+                frame = None
+
+            # Pass the frame and reward to get_action
+            # For first step (num_steps == 0), reward is 0 (initial value)
+            if use_vlm:
+                raw_output, action = agent.get_action(obs, reward=reward if num_steps > 0 else None, image_array=frame)
+            else:
+                raw_output, action = agent.get_action(obs, reward=reward if num_steps > 0 else None)
+
             obs, reward, terminated, truncated, _ = env.step(action)
 
             if save_gif:
-                imgs.append(env.render())
+                imgs.append(frame)
+
+                frame_filename = rendering_path / f'run_{i}_seed_{seed-1}_step_{num_steps}.png'
+                cv2.imwrite(str(frame_filename), cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))
+
+                if show_window:
+                    cv2.imshow('LunarLander', cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))
+                    cv2.waitKey(1) 
 
             total_reward += reward
             num_steps += 1
@@ -119,6 +149,8 @@ def run_experiment(config):
         if save_gif:
             imageio.mimsave(exp_save_path / f'run_{i}_seed_{seed-1}.gif',
                             imgs, fps=gif_fps)
+            if show_window:
+                cv2.destroyAllWindows()  # Close window after each run
 
         with open(exp_save_path / f'run_{i}_seed_{seed-1}_raw_outputs.json', 'w') as f:
             json.dump(raw_outputs, f, indent=4)

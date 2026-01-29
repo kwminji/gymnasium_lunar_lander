@@ -1,0 +1,23 @@
+agent:
+  backend: 'openrouter_vlm'
+  model: 'openai/gpt-5-mini'
+  temperature: 0.0
+  history: 3  
+  action_rate: 1 
+  max_tokens: 2048
+  use_image_only: false 
+
+environment:
+  name: 'LunarLanderLLM-v3'
+  kwargs: null
+
+experiment:
+  parent: 'experiments'
+  name: 'lunar_lander_gpt_vlm_img_obs'
+  use_datetime: true
+  seed: 42
+  save_gif: true
+  show_window: false
+  gif_fps: 30
+  num_runs: 10
+  verbose: true

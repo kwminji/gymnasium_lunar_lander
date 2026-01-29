@@ -1,0 +1,21 @@
+agent:
+  backend: 'openai'
+  model: 'meta-llama/llama-3.1-8b-instruct'
+  temperature: 0.0
+  history: 10
+  action_rate: 1
+  max_tokens: 1024
+  reasoning_effort: 'high'  # reasoning 사용 안 함
+
+environment:
+  name: 'LunarLanderLLM-v3'
+  kwargs: null
+
+experiment:
+  parent: 'experiments'
+  name: 'lunar_baseline_llama8b__reason'
+  use_datetime: true
+  seed: 42
+  save_gif: true
+  num_runs: 20
+  verbose: true

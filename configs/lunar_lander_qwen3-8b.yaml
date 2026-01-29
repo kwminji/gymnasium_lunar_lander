@@ -1,0 +1,21 @@
+agent:
+  backend: 'openai'
+  model: 'qwen/qwen3-8b'
+  temperature: 0.0
+  history: 10
+  action_rate: 1
+  max_tokens: 1024
+  reasoning_effort: null
+
+environment:
+  name: 'LunarLanderLLM-v3'
+  kwargs: null
+
+experiment:
+  parent: 'experiments'
+  name: 'lunar_qwen/qwen3-8b'
+  use_datetime: true
+  seed: 42
+  save_gif: true
+  num_runs: 20
+  verbose: true

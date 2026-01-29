@@ -1,0 +1,23 @@
+agent:
+  backend: 'openrouter_vlm'
+  model: 'google/gemini-2.5-flash-lite'
+  temperature: 0.0
+  history: 3  # Reduced from 10 to save tokens (images are expensive ~500-1000 tokens each)
+  action_rate: 1  # Call LLM every step (paid model - higher rate limits)
+  max_tokens: 2048
+  use_image_only: false  # observation + image mode
+
+environment:
+  name: 'LunarLanderLLM-v3'
+  kwargs: null
+
+experiment:
+  parent: 'experiments'
+  name: 'lunar_lander_gemini_vlm_obs_img'
+  use_datetime: true
+  seed: 42
+  save_gif: true
+  show_window: false
+  gif_fps: 30
+  num_runs: 10
+  verbose: true
