@@ -1,0 +1,40 @@
+agent:
+  use_multi_agent: false
+  use_3agent: true  
+  action_rate: 1  
+
+  perception_agent:
+    model: 'google/gemini-2.5-flash-lite'
+    temperature: 0.0
+    history: 3  
+    max_tokens: 1024  
+    use_image_only: false 
+
+  planning_agent:
+    model: 'openai/gpt-oss-120b'
+    temperature: 0.0
+    history: 5
+    max_tokens: 2024  # Increased to ensure complete JSON output
+    reasoning_effort: null
+
+  control_agent:
+    model: 'openai/gpt-oss-20b'
+    temperature: 0.0
+    history: 3  # Minimal history needed
+    max_tokens: 1024  # Just action execution
+    reasoning_effort: null
+
+environment:
+  name: 'LunarLanderLLM-v3'
+  kwargs: null
+
+experiment:
+  parent: 'experiments'
+  name: 'lunar_3agent_perception_planning_control2'
+  use_datetime: true
+  seed: 42
+  save_gif: true
+  show_window: false
+  gif_fps: 30
+  num_runs: 3  # Start with 3 runs for testing
+  verbose: true

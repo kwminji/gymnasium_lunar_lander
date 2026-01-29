@@ -1,0 +1,32 @@
+agent:
+  use_multi_agent: true  
+  action_rate: 1 
+
+  perception_agent:
+    model: 'google/gemini-2.5-flash-lite'
+    temperature: 0.0
+    history: 3 
+    max_tokens: 1024
+    use_image_only: false  
+
+  control_agent:
+    model: 'openai/gpt-oss-120b'
+    temperature: 0.0
+    history: 5  # Keep recent interaction history
+    max_tokens: 512  # Force concise responses
+    reasoning_effort: null  # No extended reasoning needed
+
+environment:
+  name: 'LunarLanderLLM-v3'
+  kwargs: null
+
+experiment:
+  parent: 'experiments'
+  name: 'lunar_2agent_perception_control'
+  use_datetime: true
+  seed: 42
+  save_gif: true
+  show_window: false
+  gif_fps: 30
+  num_runs: 3
+  verbose: true

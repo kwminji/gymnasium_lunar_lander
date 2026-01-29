@@ -1,0 +1,5 @@
+gymnasium[accept-rom-license,box2d]
+imageio
+ollama
+openai
+pyyaml

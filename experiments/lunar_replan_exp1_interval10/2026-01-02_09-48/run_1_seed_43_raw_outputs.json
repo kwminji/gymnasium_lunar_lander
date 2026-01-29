@@ -1,0 +1,2598 @@
+{
+    "1": {
+        "action_number": 1,
+        "action": 2,
+        "reward": 1.790581958190171,
+        "is_planning_step": true,
+        "episode_step": 1,
+        "total_reward": 1.790581958190171,
+        "window_size": 1,
+        "perception": {
+            "state_description": "Lander initialized at x=-0.004, y=1.405. Initial descent velocity y_velocity=-0.265. Angle is nearly upright at 0.004 rad with a positive angular_velocity of 0.081.",
+            "control_status": null
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander at x\u2248-0.004, y\u22481.405, descending slowly (y_vel=-0.265). Angle upright (0.004 rad) but angular velocity 0.081 rad/s. x_velocity -0.358 (drifting left). No leg contact.",
+            "identified_issues": [
+                {
+                    "issue": "Leftward drift (x\u2248-0.004, x_vel=-0.358)",
+                    "recommended_solution": "fire right engine",
+                    "priority_level": 2
+                },
+                {
+                    "issue": "Positive angular velocity (0.081)",
+                    "recommended_solution": "fire right engine briefly to damp rotation",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire right engine for a short burst to push right and reduce angular velocity, 2. Re-evaluate angle; if it deviates, fire left engine to re-center orientation, 3. Coast while x and x_vel are within safe limits and y_vel > -0.8, 4. When altitude drops below 0.5, fire main engine to achieve a soft touchdown",
+            "plan_reasoning": "Primary goal is to stop leftward drift and damp rotation before descent, then maintain a gentle landing using the main engine at low altitude."
+        }
+    },
+    "2": {
+        "action_number": 2,
+        "action": 3,
+        "reward": -0.523415601434208,
+        "is_planning_step": false,
+        "episode_step": 2,
+        "total_reward": 1.267166356755963,
+        "window_size": 2,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED from -0.265 to -0.253 (slowing descent). Angle INCREASED from 0.004 to 0.009 and angular_velocity INCREASED from 0.081 to 0.096.",
+            "control_status": "plan_deviated - Plan wanted right engine to correct drift and rotation, but Control executed main engine as a failsafe. Descent slowed (-0.265 \u2192 -0.253), but rotation worsened (0.081 \u2192 0.096). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan: fire right engine if angular_velocity>0, else if angle>0 fire left, else coast if y_vel>-0.8, else main if y<0.5. Current angular_velocity=0.096>0, angle=0.009>0, y_vel=-0.253>-0.8. Condition 1 true, so fire right engine (3).",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "3": {
+        "action_number": 3,
+        "action": 3,
+        "reward": -0.2595982937757231,
+        "is_planning_step": false,
+        "episode_step": 3,
+        "total_reward": 1.00756806298024,
+        "window_size": 3,
+        "perception": {
+            "state_description": "Right engine executed. Angular_velocity DECREASED from 0.096 to 0.056. Angle INCREASED from 0.009 to 0.012. X_velocity increased (became less negative) from -0.342 to -0.332.",
+            "control_status": "plan_followed - Right engine executed as planned to reduce angular velocity. Angular_velocity DECREASED as intended (0.096 \u2192 0.056). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: fire right engine if angular_velocity>0, else left if angle deviates, else coast if y_vel>-0.8, else main if y<0.5. Current angular_velocity=0.0557>0, angle=0.0117, y_vel=-0.279>-0.8. Condition 1 true \u2192 action 3.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "4": {
+        "action_number": 4,
+        "action": 3,
+        "reward": -0.12187883935703667,
+        "is_planning_step": false,
+        "episode_step": 4,
+        "total_reward": 0.8856892236232032,
+        "window_size": 4,
+        "perception": {
+            "state_description": "Right engine executed. Angular_velocity DECREASED from 0.0557 to 0.0074. Angle slightly INCREASED from 0.0117 to 0.0121. X_velocity increased (became less negative) from -0.332 to -0.320.",
+            "control_status": "plan_followed - Right engine fired as planned to reduce positive angular velocity. Angular_velocity DECREASED significantly (0.0557 \u2192 0.0074). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: fire right engine if angular_velocity>0, else left if angle deviates, else coast if y_vel>-0.8, else main if y<0.5. Current angular_velocity=0.0074>0, angle=0.012, y_vel=-0.306>-0.8. Condition 1 true \u2192 action 3.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "5": {
+        "action_number": 5,
+        "action": 0,
+        "reward": -0.982193701039705,
+        "is_planning_step": false,
+        "episode_step": 5,
+        "total_reward": -0.09650447741650181,
+        "window_size": 5,
+        "perception": {
+            "state_description": "Right engine executed. Angular_velocity DECREASED from 0.0074 to -0.0410 (switched direction). Angle DECREASED from 0.0121 to 0.0100. X_velocity increased (became less negative) from -0.320 to -0.308.",
+            "control_status": "plan_followed - Right engine fired to reduce positive angular velocity. Angular_velocity DECREASED (0.0074 \u2192 -0.0410) and angle DECREASED (0.0121 \u2192 0.0100). Horizontal drift also slightly improved. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) if angular_velocity>0 fire right, 2) if angle deviates fire left, 3) coast if y_vel>-0.8, 4) if y<0.5 fire main. Current angular_velocity=-0.041<0, angle=0.01<0.05, y_vel=-0.332>-0.8. Condition 3 true \u2192 coast (0).",
+            "actions_to_execute": [
+                0
+            ]
+        }
+    },
+    "6": {
+        "action_number": 6,
+        "action": 0,
+        "reward": -0.9869035965474211,
+        "is_planning_step": false,
+        "episode_step": 6,
+        "total_reward": -1.083408073963923,
+        "window_size": 6,
+        "perception": {
+            "state_description": "Coast executed. Angle decreased from 0.0100 to 0.0080, angular_velocity remained stable at -0.0409, and y_velocity decreased from -0.332 to -0.359 due to gravity.",
+            "control_status": "plan_followed - Coast executed as intended because angular_velocity was no longer positive and y_velocity was within safe limits (>-0.8). State remains stable. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) if angular_velocity>0 fire right, 2) if angle<0 fire left, 3) coast if y_vel>-0.8 and x within limits, 4) if y<0.5 fire main. Current ang_vel -0.041<0, angle 0.008>0, y_vel -0.359>-0.8. Only condition 3 true \u2192 coast (0).",
+            "actions_to_execute": [
+                0
+            ]
+        }
+    },
+    "7": {
+        "action_number": 7,
+        "action": 1,
+        "reward": -1.9066036946308873,
+        "is_planning_step": false,
+        "episode_step": 7,
+        "total_reward": -2.99001176859481,
+        "window_size": 7,
+        "perception": {
+            "state_description": "Coast executed. Angle DECREASED from 0.00796 to 0.00592. Angular_velocity changed slightly from -0.04094 to -0.04095. Y_velocity DECREASED from -0.358 to -0.385.",
+            "control_status": "plan_followed - Coast executed as planned. Descent velocity (-0.385) is well within the safety limit (>-0.8) and angle is naturally correcting toward 0. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) if ang_vel>0 fire right, 2) if angle deviates fire left, 3) coast if y_vel>-0.8, 4) if y<0.5 fire main. Current ang_vel -0.041<0, angle 0.006>0, y_vel -0.385>-0.8. Condition 2 true \u2192 left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "8": {
+        "action_number": 8,
+        "action": 3,
+        "reward": -0.41471314016547356,
+        "is_planning_step": false,
+        "episode_step": 8,
+        "total_reward": -3.4047249087602838,
+        "window_size": 8,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle INCREASED from 0.00592 to 0.00600, while angular_velocity INCREASED from -0.04095 to +0.00180. Y_velocity DECREASED from -0.385 to -0.413.",
+            "control_status": "plan_followed - LEFT engine executed to re-center orientation as per plan step 2. Though angle INCREASED slightly (0.00592 \u2192 0.00600), angular_velocity IMPROVED significantly (-0.04095 \u2192 +0.00180) toward zero stability. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) if ang_vel>0 fire right, 2) if angle deviates fire left, 3) coast if y_vel>-0.8, 4) if y<0.5 fire main. Current ang_vel=0.0018>0, so condition 1 applies. Use right engine (3).",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "9": {
+        "action_number": 9,
+        "action": 2,
+        "reward": 0.6968098593847969,
+        "is_planning_step": false,
+        "episode_step": 9,
+        "total_reward": -2.7079150493754867,
+        "window_size": 9,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle DECREASED from 0.00600 to 0.00406, and angular_velocity DECREASED from +0.00180 to -0.03885.",
+            "control_status": "plan_followed - RIGHT engine executed as planned to reduce angular velocity (0.00180 \u2192 -0.03885). Angle also IMPROVED (0.00600 \u2192 0.00406 closer to 0). Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "10": {
+        "action_number": 10,
+        "action": 2,
+        "reward": 1.784901936445192,
+        "is_planning_step": false,
+        "episode_step": 10,
+        "total_reward": -0.9230131129302948,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity DECREASED from -0.439 to -0.440 (descent speed marginally increased by -0.001), while angle DECREASED from 0.0041 to 0.0020 and angular_velocity DECREASED from -0.0388 to -0.0405.",
+            "control_status": "plan_deviated - Plan wanted right/left engine for orientation and coasting above y=0.5, but Control executed MAIN engine as a failsafe. Descent velocity did not improve (-0.439 \u2192 -0.440). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "11": {
+        "action_number": 11,
+        "action": 2,
+        "reward": 1.333532251300494,
+        "is_planning_step": true,
+        "episode_step": 11,
+        "total_reward": 0.41051913837019915,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED (became less negative) from -0.440 to -0.418. Angle DECREASED from 0.0020 to -0.0006, and angular_velocity DECREASED from -0.0405 to -0.0537.",
+            "control_status": "plan_deviated - Plan wanted to coast and use orientation engines, but Control executed MAIN engine as a failsafe. Descent velocity EFFECTIVELY INCREASED (-0.440 \u2192 -0.418), slowing the fall. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander descending at y\u22481.32, y_velocity\u2248-0.42 (safe), angle near zero (\u2248-0.0006 rad) but angular_velocity\u2248-0.054 rad/s (moderate left-ward spin). x_position\u2248-0.035, x_velocity\u2248-0.324 (significant leftward drift). No leg contact.",
+            "identified_issues": [
+                {
+                    "issue": "Leftward drift (x\u2248-0.035, x_vel\u2248-0.324)",
+                    "recommended_solution": "use right engine to add rightward thrust after descent is slowed",
+                    "priority_level": 2
+                },
+                {
+                    "issue": "Negative angular velocity (\u2248-0.054)",
+                    "recommended_solution": "fire right engine briefly to damp rotation and bring angle to zero",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire right engine for a short burst to damp the negative angular velocity and keep angle near zero, 2. Immediately fire main engine in controlled bursts to reduce descent speed while maintaining near-vertical orientation, 3. When altitude falls below ~0.7, fire right engine again to provide rightward thrust and lessen leftward drift, 4. Coast while y_velocity > -0.8, angle < 0.05 and drift within \u00b10.1, then fire main engine at altitude <0.5 for a soft touchdown",
+            "plan_reasoning": "Stabilize rotation first, then control descent, correct drift later, and finish with a gentle landing."
+        }
+    },
+    "12": {
+        "action_number": 12,
+        "action": 3,
+        "reward": -1.0913064653412323,
+        "is_planning_step": false,
+        "episode_step": 12,
+        "total_reward": -0.6807873269710332,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED from -0.4179 to -0.4053 (slower descent). Angle changed from -0.0006 to -0.0033, and angular_velocity changed from -0.0537 to -0.0535.",
+            "control_status": "plan_deviated - Plan wanted to start with right engine burst to damp rotation, but Control executed MAIN engine instead as a failsafe. Descent velocity IMPROVED (-0.4179 \u2192 -0.4053), but rotation damping was skipped. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan says fire right engine if angular_velocity negative and angle near zero. Current angular_velocity=-0.0535, angle=-0.0033. Condition true. Choose action 3 to damp rotation.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "13": {
+        "action_number": 13,
+        "action": 3,
+        "reward": -1.3727542238273418,
+        "is_planning_step": false,
+        "episode_step": 13,
+        "total_reward": -2.053541550798375,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle changed from -0.0033 to -0.0079, angular_velocity DECREASED from -0.0535 to -0.0916, y_velocity DECREASED from -0.4053 to -0.4322.",
+            "control_status": "plan_followed - RIGHT engine executed to damp negative angular velocity. However, angular_velocity DECREASED (-0.0535 \u2192 -0.0916, became more negative) and angle DECREASED (-0.0033 \u2192 -0.0079). Action was ineffective at damping rotation. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan says fire right engine if angular_velocity negative and angle near zero. Current angular_velocity=-0.0916, angle=-0.0079. Condition true. Lower priority conditions also true but ignored. Execute action 3.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "14": {
+        "action_number": 14,
+        "action": 3,
+        "reward": -1.5446452630461909,
+        "is_planning_step": false,
+        "episode_step": 14,
+        "total_reward": -3.598186813844566,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle changed from -0.0079 to -0.0141, angular_velocity DECREASED from -0.0916 to -0.1231, y_velocity DECREASED from -0.4322 to -0.4590.",
+            "control_status": "plan_followed - RIGHT engine executed to damp negative angular velocity. However, angular_velocity DECREASED (-0.0916 \u2192 -0.1231, became more negative) and angle DECREASED (-0.0079 \u2192 -0.0141, further from zero). Action is physically counter-productive for stabilization. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan says fire right engine if angular_velocity negative and angle near zero. Current angular_velocity=-0.123, angle=-0.014. Condition true. Highest priority. Execute action 3.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "15": {
+        "action_number": 15,
+        "action": 3,
+        "reward": -1.7188308790831275,
+        "is_planning_step": false,
+        "episode_step": 15,
+        "total_reward": -5.317017692927694,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle changed from -0.0141 to -0.0218, angular_velocity DECREASED from -0.1231 to -0.1543, and y_velocity DECREASED from -0.4590 to -0.4857.",
+            "control_status": "plan_followed - RIGHT engine executed to damp negative angular velocity. However, angular_velocity DECREASED (-0.1231 \u2192 -0.1543, became more negative) and angle DECREASED (-0.0141 \u2192 -0.0218). The action is not having the intended stabilizing effect. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan says fire right engine if angular_velocity negative and angle near zero. Current angular_velocity=-0.1543, angle=-0.0218. Condition true and highest priority. Choose action 3.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "16": {
+        "action_number": 16,
+        "action": 3,
+        "reward": -1.80013699919857,
+        "is_planning_step": false,
+        "episode_step": 16,
+        "total_reward": -7.117154692126264,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT orientation engine executed. Angle changed from -0.0218 to -0.0311, angular_velocity DECREASED from -0.1543 to -0.1857, and y_velocity DECREASED from -0.4857 to -0.5124.",
+            "control_status": "plan_followed - RIGHT orientation engine executed to damp negative angular velocity. However, angular_velocity DECREASED (-0.1543 \u2192 -0.1857, became further from zero) and angle DECREASED (-0.0218 \u2192 -0.0311, tilting further left). Plan strategy is ineffective as rotation is accelerating in the wrong direction. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan says fire right engine if angular_velocity negative and angle near zero. Current angular_velocity=-0.1857, angle=-0.0311. Condition true. Choose action 3.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "17": {
+        "action_number": 17,
+        "action": 3,
+        "reward": -2.1686172641954884,
+        "is_planning_step": false,
+        "episode_step": 17,
+        "total_reward": -9.285771956321753,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle changed from -0.0311 to -0.0427, angular_velocity DECREASED from -0.1857 to -0.2323, and y_velocity DECREASED from -0.5124 to -0.5393.",
+            "control_status": "plan_followed - RIGHT orientation engine executed to damp negative angular velocity. However, angular_velocity DECREASED (-0.1857 \u2192 -0.2323, spinning faster left) and angle DECREASED (-0.0311 \u2192 -0.0427, tilting further left). Plan strategy is consistently ineffective due to physics anomaly. Revise plan strategy."
+        },
+        "control": {
+            "reflection": "Plan says fire right engine if angular_velocity negative and angle near zero. Current angular_velocity=-0.232, angle=-0.043. Condition true. Choose action 3 to damp rotation.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "18": {
+        "action_number": 18,
+        "action": 3,
+        "reward": -2.2967902015726325,
+        "is_planning_step": false,
+        "episode_step": 18,
+        "total_reward": -11.582562157894385,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle changed from -0.0427 to -0.0559, angular_velocity DECREASED from -0.2323 to -0.2637, y_velocity DECREASED from -0.5393 to -0.5664.",
+            "control_status": "plan_followed - RIGHT engine executed to damp negative angular velocity per plan. However, angular_velocity DECREASED (-0.2323 \u2192 -0.2637, spinning faster left) and angle DECREASED (-0.0427 \u2192 -0.0559, tilting further left). This confirms the known side-thruster torque anomaly. Plan strategy is ineffective. Revise plan strategy."
+        },
+        "control": {
+            "reflection": "Plan says fire right engine if angular_velocity negative and angle near zero. Current angular_velocity=-0.264, angle=-0.056. Condition true. Choose action 3 to damp rotation.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "19": {
+        "action_number": 19,
+        "action": 3,
+        "reward": -2.485290254363433,
+        "is_planning_step": false,
+        "episode_step": 19,
+        "total_reward": -14.067852412257817,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle changed from -0.0559 to -0.0710, angular_velocity DECREASED from -0.2637 to -0.3020, y_velocity DECREASED from -0.5664 to -0.5936.",
+            "control_status": "plan_followed - RIGHT engine executed to damp negative rotation per plan. However, angular_velocity DECREASED (-0.2637 \u2192 -0.3020, rotating faster LEFT) and angle DECREASED (-0.0559 \u2192 -0.0710, tilting further LEFT). The action is producing the opposite of the intended effect due to documented side thruster torque. Plan strategy is failing. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan says fire right engine to damp negative angular velocity. Current angular_velocity=-0.302, angle=-0.071. Condition true. Choose action 3.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "20": {
+        "action_number": 20,
+        "action": 3,
+        "reward": -2.6762521473362413,
+        "is_planning_step": false,
+        "episode_step": 20,
+        "total_reward": -16.74410455959406,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle decreased from -0.0710 to -0.0877, angular_velocity DECREASED from -0.3020 to -0.3347, y_velocity DECREASED from -0.5936 to -0.6206.",
+            "control_status": "plan_followed - RIGHT engine executed to damp negative rotation. However, angular_velocity DECREASED (-0.3020 \u2192 -0.3347, getting further from 0) and angle DECREASED (-0.0710 \u2192 -0.0877, tilting further LEFT). The action is counter-productive due to orientation-dependent torque. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan says fire right engine to damp negative angular velocity. Current angular_velocity=-0.335, angle\u2248-0.088 near zero. Condition 1 true, highest priority. Choose action 3.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "21": {
+        "action_number": 21,
+        "action": 1,
+        "reward": -3.0199033528494383,
+        "is_planning_step": true,
+        "episode_step": 21,
+        "total_reward": -19.7640079124435,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle decreased from -0.0877 to -0.1068, angular_velocity DECREASED from -0.3347 to -0.3814. Y_velocity DECREASED from -0.6206 to -0.6485.",
+            "control_status": "plan_followed - RIGHT engine executed to damp rotation as planned. However, angular_velocity DECREASED (-0.3347 \u2192 -0.3814, becoming more negative) and angle DECREASED (-0.0877 \u2192 -0.1068). The RIGHT engine is currently INCREASING the leftward tilt and rotation speed, making the plan strategy ineffective. Revise plan strategy."
+        },
+        "control": {
+            "reflection": "Plan says fire left engine to damp negative angular velocity. Current angle=-0.107, ang_vel=-0.381. Condition 1 true, highest priority. Choose action 1.",
+            "actions_to_execute": [
+                1
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander descending at y\u22481.21, y_velocity\u2248-0.65 (fast). Angle\u2248-0.107 rad (tilted left) with angular_velocity\u2248-0.38 rad/s (spinning left). x_position\u2248-0.065, x_velocity\u2248-0.24 (significant leftward drift). No leg contact.",
+            "identified_issues": [
+                {
+                    "issue": "Leftward tilt and spin (angle -0.107, angular_velocity -0.38)",
+                    "recommended_solution": "fire left engine to rotate clockwise and reduce tilt",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Leftward drift (x\u2248-0.065, x_vel\u2248-0.24)",
+                    "recommended_solution": "use right engine later to add rightward thrust",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire left engine for a short burst to bring angle toward zero and damp the negative angular velocity, 2. Immediately fire main engine in controlled bursts to slow the descent while keeping the vehicle upright, 3. When altitude drops below ~0.7, fire right engine briefly to provide rightward thrust and lessen leftward drift, 4. Coast while y_velocity > -0.8, angle near zero, and drift within \u00b10.1, then fire main engine at altitude <0.5 for a soft touchdown",
+            "plan_reasoning": "Correct rotation first, then control speed, fix horizontal drift, and finish with a gentle landing."
+        }
+    },
+    "22": {
+        "action_number": 22,
+        "action": 1,
+        "reward": -2.716858310929068,
+        "is_planning_step": false,
+        "episode_step": 22,
+        "total_reward": -22.48086622337257,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle changed from -0.1068 to -0.1239, but angular_velocity INCREASED from -0.3814 to -0.3429 (became less negative).",
+            "control_status": "plan_followed - LEFT engine executed as planned to damp rotation. Angular_velocity INCREASED (-0.3814 \u2192 -0.3429, moving toward zero) as intended, though angle temporarily DECREASED (-0.1068 \u2192 -0.1239) due to momentum. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan says fire left engine to damp negative angular velocity. Current ang_vel=-0.343 (negative). Condition 1 true, highest priority. Choose action 1.",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "23": {
+        "action_number": 23,
+        "action": 1,
+        "reward": -2.4840930879585117,
+        "is_planning_step": false,
+        "episode_step": 23,
+        "total_reward": -24.964959311331082,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angular_velocity changed from -0.3429 to -0.3082, while angle changed from -0.1239 to -0.1393.",
+            "control_status": "plan_followed - LEFT engine executed per plan to damp negative rotation. Angular_velocity INCREASED toward zero (-0.3429 \u2192 -0.3082) as intended. Although angle DECREASED (-0.1239 \u2192 -0.1393) due to existing momentum, the damping effect is working. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan says fire left engine to damp negative angular velocity. Current angular_velocity=-0.308 (negative). Condition 1 true, highest priority. Choose action 1.",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "24": {
+        "action_number": 24,
+        "action": 1,
+        "reward": -2.2804405361318616,
+        "is_planning_step": false,
+        "episode_step": 24,
+        "total_reward": -27.245399847462945,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angular_velocity INCREASED from -0.3082 to -0.2645, while angle DECREASED from -0.1393 to -0.1525.",
+            "control_status": "plan_followed - LEFT engine executed as planned to damp rotation. Angular_velocity INCREASED toward zero (-0.3082 \u2192 -0.2645). While the angle is still decreasing due to inertia, the rotational damping is effective. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan says fire left engine to damp negative angular velocity. Current angular_velocity=-0.2645 (negative). Condition 1 true, highest priority. Choose action 1.",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "25": {
+        "action_number": 25,
+        "action": 1,
+        "reward": -2.0259194587029854,
+        "is_planning_step": false,
+        "episode_step": 25,
+        "total_reward": -29.271319306165932,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angular_velocity INCREASED from -0.2645 to -0.2148, and angle DECREASED from -0.1525 to -0.1633.",
+            "control_status": "plan_followed - LEFT engine executed as planned to damp negative rotation. Angular_velocity INCREASED toward zero (-0.2645 \u2192 -0.2148). The action is successfully reducing the rotation rate even though the angle has not reversed yet. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan says fire left engine to damp negative angular velocity. Current angular_velocity=-0.2148 (negative). Condition true, highest priority. Choose action 1 to continue damping rotation.",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "26": {
+        "action_number": 26,
+        "action": 1,
+        "reward": -1.6551829055145777,
+        "is_planning_step": false,
+        "episode_step": 26,
+        "total_reward": -30.92650221168051,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angular_velocity INCREASED from -0.2148 to -0.1769 (becoming less negative), while angle DECREASED from -0.1633 to -0.1721.",
+            "control_status": "plan_followed - LEFT engine executed as planned. Angular_velocity INCREASED toward zero (-0.2148 \u2192 -0.1769) as intended for damping. Rotation is stabilizing. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan says fire left engine to damp negative angular velocity. Current angular_velocity=-0.177 (negative). Condition true, highest priority. Choose action 1 to continue damping rotation.",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "27": {
+        "action_number": 27,
+        "action": 2,
+        "reward": 4.460837568568491,
+        "is_planning_step": false,
+        "episode_step": 27,
+        "total_reward": -26.46566464311202,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angular_velocity INCREASED from -0.1769 to -0.1444 (closer to 0), while angle DECREASED from -0.1721 to -0.1793. Y_velocity is -0.804.",
+            "control_status": "plan_followed - LEFT engine executed as planned. Angular_velocity INCREASED toward zero (-0.1769 \u2192 -0.1444) as intended. Descent velocity has reached the plan threshold of -0.8. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 2: fire main engine to slow descent now that y_velocity<-0.8. Current y_velocity=-0.804, angle=-0.179, angular_velocity=-0.144. Step 1 already executed. So action 2.",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "28": {
+        "action_number": 28,
+        "action": 1,
+        "reward": -1.560206420457887,
+        "is_planning_step": false,
+        "episode_step": 28,
+        "total_reward": -28.02587106356991,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.8037 to -0.7695 (slowing descent), angle changed from -0.1793 to -0.1866, and angular_velocity changed from -0.1444 to -0.1445.",
+            "control_status": "plan_followed - MAIN engine executed as planned to slow descent. Y_velocity INCREASED toward zero (-0.8037 \u2192 -0.7695) as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire left engine to correct negative angle/velocity. Current angle=-0.187, ang_vel=-0.145, still negative. Step 1 condition true, higher priority than step 2. So fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "29": {
+        "action_number": 29,
+        "action": 1,
+        "reward": -1.209917881960023,
+        "is_planning_step": false,
+        "episode_step": 29,
+        "total_reward": -29.235788945529933,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine (Action 1) executed. Angle changed from -0.1866 to -0.1918, while angular_velocity INCREASED from -0.1445 to -0.1045 (less negative).",
+            "control_status": "plan_followed - LEFT engine executed to damp negative angular velocity. Angular_velocity INCREASED toward zero (-0.1445 \u2192 -0.1045) as intended, although angle momentarily DECREASED/got more tilted (-0.1866 \u2192 -0.1918). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire left engine to correct negative angle/velocity. Current angle=-0.192, ang_vel=-0.105, both negative. Step 1 condition true, higher priority than step 2. So fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "30": {
+        "action_number": 30,
+        "action": 1,
+        "reward": -1.0189305479588586,
+        "is_planning_step": false,
+        "episode_step": 30,
+        "total_reward": -30.254719493488793,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT orientation engine executed. Angle changed from -0.1918 to -0.1954, and angular_velocity INCREASED (became less negative) from -0.1045 to -0.0719.",
+            "control_status": "plan_followed - LEFT engine executed per Step 1 of the plan. Angular_velocity INCREASED (-0.1045 \u2192 -0.0719) toward zero as intended for stabilization, although the tilt angle slightly INCREASED (-0.1918 \u2192 -0.1954). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire left engine to correct left tilt and damp negative angular velocity. Current angle=-0.195, ang_vel=-0.072, both negative. Step 1 condition true, higher priority than step 2. So fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "31": {
+        "action_number": 31,
+        "action": 2,
+        "reward": 5.307673034109354,
+        "is_planning_step": true,
+        "episode_step": 31,
+        "total_reward": -24.94704645937944,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle changed from -0.1954 to -0.1971, and angular_velocity INCREASED (became less negative) from -0.0719 to -0.0348. Vertical descent speed (y_velocity) increased from -0.8205 to -0.8458.",
+            "control_status": "plan_followed - LEFT engine executed per plan to damp negative angular velocity. Angular_velocity INCREASED (-0.0719 \u2192 -0.0348) successfully towards zero. However, tilt angle slightly INCREASED (-0.1954 \u2192 -0.1971) and descent speed is now below the -0.8 threshold. Re-evaluate plan to address descent speed."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main engine to raise y_vel above -0.8 while upright. Current y_vel=-0.846 (<-0.8). Angle=-0.197 (negative) but still need to raise y_vel. Condition 1 true, higher priority than others. So fire main engine (2).",
+            "actions_to_execute": [
+                2
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander at y\u22481.03, descending fast (y_velocity\u2248-0.85). Angle\u2248-0.197 rad (tilted left) with angular_velocity\u2248-0.035 (near zero). x_position\u2248-0.094, x_velocity\u2248-0.31 (significant leftward drift). No leg contact.",
+            "identified_issues": [
+                {
+                    "issue": "Fast descent (y_velocity below -0.8)",
+                    "recommended_solution": "fire main engine",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Leftward drift (x_position and x_velocity negative)",
+                    "recommended_solution": "fire right engine later to add rightward thrust",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire main engine in short bursts to raise y_velocity above -0.8 while keeping the vehicle upright, 2. If angle remains negative after descent slows, fire left engine briefly to damp any residual angular velocity and move angle toward zero, 3. When altitude drops below ~0.7, fire right engine for a brief pulse to provide rightward thrust and reduce leftward drift, 4. Coast while y_velocity > -0.8, angle near zero, and drift within \u00b10.1, then fire main engine at altitude <0.5 for a soft touchdown",
+            "plan_reasoning": "First stop the fast fall, then fine-tune rotation, correct horizontal drift, and finish with a gentle landing."
+        }
+    },
+    "32": {
+        "action_number": 32,
+        "action": 2,
+        "reward": 4.051573838159482,
+        "is_planning_step": false,
+        "episode_step": 32,
+        "total_reward": -20.89547262121996,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.8458 to -0.8126 (slowing descent), angle remains practically stable moving from -0.1971 to -0.1986, and angular_velocity INCREASED (became less negative) from -0.0348 to -0.0285.",
+            "control_status": "plan_followed - MAIN engine executed as planned to raise y_velocity above -0.8. Y_velocity INCREASED (-0.8458 \u2192 -0.8126). Result is very close to target threshold. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main engine to raise y_vel above -0.8 while upright. Current y_vel=-0.813 (<-0.8) and angle=-0.199 (negative). Step 1 condition true, higher priority than others. Fire main engine (2).",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "33": {
+        "action_number": 33,
+        "action": 1,
+        "reward": -0.9228028571901905,
+        "is_planning_step": false,
+        "episode_step": 33,
+        "total_reward": -21.81827547841015,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.8126 to -0.7874, angle changed from -0.1986 to -0.2001, and angular_velocity DECREASED from -0.0285 to -0.0318.",
+            "control_status": "plan_followed - MAIN engine executed to raise y_velocity above -0.8. Y_velocity INCREASED (-0.8126 \u2192 -0.7874), successfully reaching the plan target. Angle and angular_velocity shifted slightly further from zero. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel<-0.8. Current y_vel=-0.787>-0.8, so false. Step 2: angle negative after descent slows \u2192 fire left. Angle=-0.200, negative, true. Choose left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "34": {
+        "action_number": 34,
+        "action": 2,
+        "reward": 5.639983294859644,
+        "is_planning_step": false,
+        "episode_step": 34,
+        "total_reward": -16.178292183550507,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT orientation engine executed. Angle INCREASED from -0.2001 to -0.1997 (closer to zero), and angular_velocity INCREASED from -0.0318 to +0.0086.",
+            "control_status": "plan_followed - LEFT engine executed as planned to damp negative angular velocity. Angular_velocity INCREASED significantly (-0.0318 \u2192 +0.0086) and angle shifted toward zero (-0.2001 \u2192 -0.1997). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel<-0.8. Current y_vel=-0.813 < -0.8, so true. Step 2 (angle negative) lower priority. Choose main engine (2).",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "35": {
+        "action_number": 35,
+        "action": 1,
+        "reward": -0.6748587564620994,
+        "is_planning_step": false,
+        "episode_step": 35,
+        "total_reward": -16.853150940012608,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.8129 to -0.7771, angle INCREASED from -0.1997 to -0.1990, angular_velocity INCREASED from 0.0086 to 0.0133.",
+            "control_status": "plan_followed - MAIN engine executed as planned because y_velocity was below -0.8. Y_velocity INCREASED (-0.8129 \u2192 -0.7771), effectively reducing the descent speed as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel<-0.8. Current y_vel=-0.777>-0.8, so false. Step 2: angle negative after descent slows \u2192 fire left. Angle=-0.199, y_vel>-0.8, true. Choose left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "36": {
+        "action_number": 36,
+        "action": 2,
+        "reward": 4.253509971646179,
+        "is_planning_step": false,
+        "episode_step": 36,
+        "total_reward": -12.59964096836643,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT orientation engine (Action 1) executed. Angle INCREASED from -0.1990 to -0.1964 (moved closer to 0), angular_velocity INCREASED from 0.0133 to 0.0536, and x_velocity DECREASED from -0.2589 to -0.2686.",
+            "control_status": "plan_followed - LEFT engine executed to correct negative angle as planned once y_velocity was above -0.8. Angle INCREASED (-0.1990 \u2192 -0.1964, moving toward zero) and angular_velocity INCREASED (0.0133 \u2192 0.0536), showing intended rotation. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel<-0.8. Current y_vel=-0.802< -0.8, so true. Step 2: angle negative after descent slows \u2192 left engine, but priority 1 overrides. Choose main engine (2).",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "37": {
+        "action_number": 37,
+        "action": 1,
+        "reward": -0.44400712005469134,
+        "is_planning_step": false,
+        "episode_step": 37,
+        "total_reward": -13.04364808842112,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.8021 to -0.7823, angle INCREASED from -0.1964 to -0.1934 (closer to 0), and angular_velocity INCREASED from 0.0536 to 0.0603.",
+            "control_status": "plan_followed - MAIN engine executed per plan condition 'y_vel < -0.8' to reduce descent speed. Y_velocity INCREASED (-0.8021 \u2192 -0.7823, closer to zero) as intended. Angle also IMPROVED (-0.1964 \u2192 -0.1934). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel<-0.8. Current y_vel=-0.782>-0.8, so false. Step 2: angle negative after descent slows \u2192 fire left. Angle=-0.193, y_vel>-0.8, so true. Choose left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "38": {
+        "action_number": 38,
+        "action": 2,
+        "reward": 5.944613272282777,
+        "is_planning_step": false,
+        "episode_step": 38,
+        "total_reward": -7.099034816138343,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine (Action 1) executed. Angle IMPROVED from -0.1934 to -0.1880 (closer to 0), while angular_velocity INCREASED from 0.0603 to 1.1061. Y_velocity decreased from -0.7823 to -0.8073.",
+            "control_status": "plan_followed - LEFT engine executed as planned because y_velocity was above -0.8 and angle was negative. Angle INCREASED (-0.1934 \u2192 -0.1880, closer to 0) and angular_velocity INCREASED (0.0603 \u2192 0.1061). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel<-0.8. Current y_vel=-0.807< -0.8, so true. Step 2 lower priority. Choose main engine (2).",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "39": {
+        "action_number": 39,
+        "action": 1,
+        "reward": -0.31361005641471595,
+        "is_planning_step": false,
+        "episode_step": 39,
+        "total_reward": -7.412644872553059,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.8073 to -0.7674 (closer to 0). Angle changed from -0.1880 to -0.1832, and angular_velocity DECREASED from 0.1061 to 0.0968.",
+            "control_status": "plan_followed - MAIN engine executed as planned because y_velocity was below -0.8. Y_velocity INCREASED (-0.8073 \u2192 -0.7674, slowing descent). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel<-0.8. Current y_vel=-0.767>-0.8, so false. Step 2: angle negative after descent slows \u2192 fire left. Angle=-0.183, y_vel>-0.8, so true. Choose left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "40": {
+        "action_number": 40,
+        "action": 1,
+        "reward": -0.09366329927402603,
+        "is_planning_step": false,
+        "episode_step": 40,
+        "total_reward": -7.506308171827086,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine (Action 1) executed. Angle changed from -0.1832 to -0.1762, and angular_velocity INCREASED from 0.0968 to 0.1398. Y_velocity DECREASED from -0.7674 to -0.7927.",
+            "control_status": "plan_followed - LEFT engine executed to correct negative angle. Angle INCREASED (-0.1832 \u2192 -0.1762, moving closer to 0) and angular_velocity INCREASED (0.0968 \u2192 0.1398). Effective correction. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel<-0.8. Current y_vel=-0.792>-0.8, so false. Step 2: angle negative after descent slows \u2192 fire left. Angle=-0.176, y_vel>-0.8, so true. Choose left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "41": {
+        "action_number": 41,
+        "action": 2,
+        "reward": 5.131933435505585,
+        "is_planning_step": true,
+        "episode_step": 41,
+        "total_reward": -2.374374736321501,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle changed from -0.1762 to -0.1677, angular_velocity increased from 0.140 to 0.170, and y_velocity decreased from -0.793 to -0.819.",
+            "control_status": "plan_followed - LEFT engine executed to correct negative angle. Angle INCREASED (-0.1762 \u2192 -0.1677, moving closer to 0) and angular_velocity INCREASED (0.1398 \u2192 0.1699). Although y_velocity dropped slightly below the -0.8 threshold during this step, the orientation is improving as planned. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel<-0.8. Current y_vel=-0.819 (<-0.8), so true. Step 2 also true (angle negative), but lower priority. Choose main engine (2).",
+            "actions_to_execute": [
+                2
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander at y\u22480.85-0.86, descending fast (y_velocity\u2248-0.82). Angle\u2248-0.168 rad (tilted left) with angular_velocity\u22480.17 (moving toward zero). x_position\u2248-0.12, x_velocity\u2248-0.27 (significant leftward drift). No leg contact.",
+            "identified_issues": [
+                {
+                    "issue": "Fast descent (y_velocity below -0.8)",
+                    "recommended_solution": "fire main engine",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Leftward drift (x_position and x_velocity negative)",
+                    "recommended_solution": "fire right engine later to add rightward thrust",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire main engine in short bursts to raise y_velocity above -0.8 while keeping the vehicle upright, 2. If the angle is still negative after the descent slows, fire left engine briefly to damp angular velocity and move the angle toward zero, 3. When altitude drops below ~0.7, fire right engine for a brief pulse to provide rightward thrust and reduce leftward drift, 4. Coast while y_velocity > -0.8, angle near zero, and drift within \u00b10.1, then fire main engine at altitude <0.5 for a soft touchdown",
+            "plan_reasoning": "First stop the fast fall, then fine-tune rotation, correct horizontal drift, and finish with a gentle landing."
+        }
+    },
+    "42": {
+        "action_number": 42,
+        "action": 1,
+        "reward": 0.047782115595937286,
+        "is_planning_step": false,
+        "episode_step": 42,
+        "total_reward": -2.3265926207255636,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity increased from -0.819 to -0.790, angle changed from -0.168 to -0.160, and angular_velocity decreased from 0.170 to 0.163.",
+            "control_status": "plan_followed - MAIN engine executed as planned to reduce descent speed. Y_velocity INCREASED (-0.819 \u2192 -0.790, moving above the -0.8 threshold). Angle remains negative but is slowly improving (-0.168 \u2192 -0.160). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel<-0.8. y_vel=-0.790>-0.8, so false. Step 2: angle negative \u2192 fire left. Angle=-0.160 negative, true. Choose left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "43": {
+        "action_number": 43,
+        "action": 2,
+        "reward": 4.342884404132133,
+        "is_planning_step": false,
+        "episode_step": 43,
+        "total_reward": 2.0162917834065692,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle changed from -0.160 to -0.150, angular_velocity increased from 0.163 to 0.198.",
+            "control_status": "plan_followed - LEFT engine executed to correct negative angle. Angle INCREASED (-0.160 \u2192 -0.150, becoming less negative/closer to zero) and angular_velocity INCREASED (0.163 \u2192 0.198). Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "44": {
+        "action_number": 44,
+        "action": 2,
+        "reward": 6.564788077247852,
+        "is_planning_step": false,
+        "episode_step": 44,
+        "total_reward": 8.581079860654421,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity increased from -0.816 to -0.804, angle changed from -0.150 to -0.139, and angular_velocity increased from 0.198 to 0.212.",
+            "control_status": "plan_followed - MAIN engine executed as a failsafe to control descent. Y_velocity INCREASED (-0.816 \u2192 -0.804, slowing the fall). Angle is also moving closer to zero (-0.150 \u2192 -0.139). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: fire main if y_vel < -0.8. Current y_vel -0.804 (<-0.8). Condition 1 true, higher priority than angle correction. Choose main engine (2).",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "45": {
+        "action_number": 45,
+        "action": 1,
+        "reward": 0.1647157106251325,
+        "is_planning_step": false,
+        "episode_step": 45,
+        "total_reward": 8.745795571279555,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity increased from -0.804 to -0.762, angle changed from -0.139 to -0.129, and angular_velocity decreased from 0.212 to 0.204.",
+            "control_status": "plan_followed - MAIN engine executed per plan to keep y_velocity above -0.8. Y_velocity INCREASED (-0.804 \u2192 -0.762, now above threshold). Angle also IMPROVED (-0.139 \u2192 -0.129 closer to 0). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) fire main if y_vel<-0.8. Current y_vel=-0.762>-0.8, so false. 2) if angle negative after descent slows, fire left. Angle=-0.129<0, descent slowed, so true. 3) altitude>0.7, false. 4) not all conditions met. Choose left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "46": {
+        "action_number": 46,
+        "action": 1,
+        "reward": 0.38890393079745533,
+        "is_planning_step": false,
+        "episode_step": 46,
+        "total_reward": 9.13469950207701,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT orientation engine executed. Angle changed from -0.129 to -0.116, while angular_velocity increased from 0.204 to 0.250.",
+            "control_status": "plan_followed - LEFT engine executed as planned to move negative angle toward zero. Angle INCREASED (-0.129 \u2192 -0.116, closer to 0). Note: angular_velocity also INCREASED (0.204 \u2192 0.250). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) y_vel<-0.8 -> main. 2) angle<0 after descent slows -> left. 3) y<0.7 -> right. 4) coast then main at <0.5. Current y_vel=-0.788>-0.8, angle=-0.116<0, descent slowed. Condition 2 true. Fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "47": {
+        "action_number": 47,
+        "action": 2,
+        "reward": 6.944759268653638,
+        "is_planning_step": false,
+        "episode_step": 47,
+        "total_reward": 16.07945877073065,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT orientation engine executed. Angle changed from -0.116 to -0.102, and angular_velocity increased from 0.250 to 0.285. Y_velocity decreased from -0.788 to -0.814.",
+            "control_status": "plan_followed - LEFT engine executed to move negative angle toward zero. Angle INCREASED (-0.116 \u2192 -0.102, closer to 0) and angular_velocity INCREASED (0.250 \u2192 0.285). However, y_velocity DECREASED (-0.788 \u2192 -0.814), crossing the plan's threshold for main engine intervention. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) y_vel<-0.8 \u2192 main. 2) angle<0 after descent slows \u2192 left. 3) y<0.7 \u2192 right. 4) coast then main at <0.5. Current y_vel=-0.814<-0.8, angle=-0.102, altitude 0.746>0.7. Condition 1 true, higher priority. Fire main engine (2).",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "48": {
+        "action_number": 48,
+        "action": 1,
+        "reward": 0.5019533012533384,
+        "is_planning_step": false,
+        "episode_step": 48,
+        "total_reward": 16.581412071983987,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED from -0.814 to -0.774, angle IMPROVED from -0.102 to -0.088 closer to 0, angular_velocity stable at 0.285.",
+            "control_status": "plan_followed - MAIN engine executed to slow descent as y_velocity was below -0.8 threshold. Y_velocity INCREASED (-0.814 \u2192 -0.774) as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) y_vel<-0.8 \u2192 main. 2) angle<0 after descent slows \u2192 left. 3) y<0.7 \u2192 right. 4) coast then main at <0.5. Current y_vel=-0.774>-0.8, angle=-0.088 negative, altitude 0.729>0.7. Condition 2 true, fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "49": {
+        "action_number": 49,
+        "action": 2,
+        "reward": 5.001910083596113,
+        "is_planning_step": false,
+        "episode_step": 49,
+        "total_reward": 21.5833221555801,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle changed from -0.088 to -0.071 (INCREASED closer to 0), and angular_velocity INCREASED from 0.285 to 0.329.",
+            "control_status": "plan_followed - LEFT engine executed as planned since y_velocity > -0.8 and angle was negative. Angle INCREASED (-0.088 \u2192 -0.071, moving toward zero) as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) y_vel<-0.8 \u2192 main. 2) angle<0 after slow descent \u2192 left. 3) y<0.7 \u2192 right. 4) coast then main at <0.5. Current y_vel=-0.8000 (<-0.8), angle=-0.071, altitude 0.711>0.7. Condition 1 true \u2192 fire main (2).",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "50": {
+        "action_number": 50,
+        "action": 1,
+        "reward": 0.811330506691861,
+        "is_planning_step": false,
+        "episode_step": 50,
+        "total_reward": 22.39465266227196,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED from -0.800 to -0.783, angle INCREASED from -0.071 to -0.055, and angular_velocity INCREASED from 0.329 to 0.333.",
+            "control_status": "plan_followed - MAIN engine executed as planned because y_velocity was at the -0.8 threshold. Y_velocity INCREASED (-0.800 \u2192 -0.783) and angle improved toward zero. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) main if y_vel<-0.8, 2) left if angle<0 after slow descent, 3) right if y<0.7, 4) coast then main at <0.5. Current y_vel=-0.783>-0.8, angle=-0.055<0, altitude=0.693<0.7. Condition 2 true \u2192 fire left (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "51": {
+        "action_number": 51,
+        "action": 2,
+        "reward": 7.1694197643452755,
+        "is_planning_step": true,
+        "episode_step": 51,
+        "total_reward": 29.564072426617233,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle changed from -0.055 to -0.036, angular_velocity increased from 0.333 to 0.368, y_velocity decreased from -0.783 to -0.809.",
+            "control_status": "plan_followed - LEFT engine executed to correct negative angle. Angle INCREASED (-0.055 \u2192 -0.036, moving closer to 0) as intended. Angular_velocity also INCREASED (0.333 \u2192 0.368). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) main if y_vel<-0.8, 2) left if angle<0 after slow descent, 3) right if y<0.7, 4) coast then main at <0.5. Current y_vel=-0.8085<-0.8, angle=-0.036<0, altitude=0.6748<0.7. Condition 1 true \u2192 fire main (2).",
+            "actions_to_execute": [
+                2
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander at y\u22480.68-0.84, descending fast (y_velocity\u2248-0.80). Angle\u2248-0.036 rad (slightly left) with angular_velocity\u22480.37 moving toward zero. x_position\u2248-0.14, x_velocity\u2248-0.26 (significant leftward drift). No leg contact.",
+            "identified_issues": [
+                {
+                    "issue": "Fast descent (y_velocity below -0.8)",
+                    "recommended_solution": "fire main engine",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Leftward drift (negative x_position and x_velocity)",
+                    "recommended_solution": "fire right engine later to add rightward thrust",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire main engine in short bursts to raise y_velocity above -0.8 while keeping the vehicle upright, 2. If the angle is still negative after the descent slows, fire left engine briefly to bring angle toward zero, 3. Since altitude is now below ~0.7, fire right engine for a brief pulse to provide rightward thrust and reduce leftward drift, 4. Coast while y_velocity > -0.8, angle near zero, and x_position within \u00b10.1, then fire main engine at altitude <0.5 for a soft touchdown",
+            "plan_reasoning": "Continue the established strategy: first stop the fast fall, then fine-tune rotation, correct horizontal drift, and finish with a gentle landing."
+        }
+    },
+    "52": {
+        "action_number": 52,
+        "action": 1,
+        "reward": 0.36326109956073194,
+        "is_planning_step": false,
+        "episode_step": 52,
+        "total_reward": 29.927333526177964,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity increased from -0.809 to -0.771, angle improved from -0.036 to -0.018, and angular_velocity increased from 0.368 to 0.377.",
+            "control_status": "plan_followed - MAIN engine executed per plan condition 'if y_vel < -0.8'. Y_velocity INCREASED (-0.809 \u2192 -0.771) as intended to slow descent. Angle and angular_velocity remain stable. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) main if y_vel<-0.8, 2) left if angle<0 after slow descent, 3) right if y<0.7, 4) coast then main at <0.5. Current y_vel=-0.771>-0.8 (cond1 false), angle=-0.0175<0 (cond2 true), y=0.657<0.7 (cond3 true). Highest true is cond2 \u2192 fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "53": {
+        "action_number": 53,
+        "action": 3,
+        "reward": -2.377082865979928,
+        "is_planning_step": false,
+        "episode_step": 53,
+        "total_reward": 27.550250660198035,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT orientation engine executed. Angle changed from -0.0175 to +0.0028, and angular_velocity increased from 0.377 to 0.408.",
+            "control_status": "plan_followed - LEFT engine executed to bring angle toward zero. Angle INCREASED (-0.0175 \u2192 +0.0028) and passed zero, effectively correcting the negative tilt. Angular_velocity also INCREASED (0.377 \u2192 0.408). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) main if y_vel<-0.8, 2) left if angle<0, 3) right if y<0.7, 4) coast then main at <0.5. Current y_vel=-0.798>-0.8 (cond1 false), angle=+0.003>0 (cond2 false), y=0.639<0.7 (cond3 true). Choose right engine (3).",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "54": {
+        "action_number": 54,
+        "action": 2,
+        "reward": 2.4152708781296726,
+        "is_planning_step": false,
+        "episode_step": 54,
+        "total_reward": 29.965521538327707,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT orientation engine executed. Angle INCREASED from 0.0028 to 0.0213, while angular_velocity DECREASED from 0.4078 to 0.3689. X_velocity changed from -0.2543 to -0.2446.",
+            "control_status": "plan_followed - RIGHT engine executed to provide rightward thrust as altitude < 0.7. X_velocity INCREASED (became less negative: -0.2543 \u2192 -0.2446), successfully reducing leftward drift. Although angle INCREASED (0.0028 \u2192 0.0213), angular_velocity DECREASED as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) main if y_vel<-0.8, 2) left if angle<0, 3) right if y<0.7, 4) coast then main at <0.5. Current y_vel=-0.824<-0.8, angle=+0.021>0, y=0.621<0.7. Condition 1 true, higher priority. Fire main engine (2).",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "55": {
+        "action_number": 55,
+        "action": 3,
+        "reward": -2.2444330161461026,
+        "is_planning_step": false,
+        "episode_step": 55,
+        "total_reward": 27.721088522181603,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine fired. Y_velocity INCREASED (became less negative) from -0.824 to -0.796. Angle INCREASED from 0.021 to 0.040, and angular_velocity INCREASED from 0.369 to 0.377.",
+            "control_status": "plan_followed - MAIN engine executed per priority 1 to raise y_velocity above -0.8. Y_velocity INCREASED as intended (-0.824 \u2192 -0.796). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) main if y_vel<-0.8, 2) left if angle<0, 3) right if y<0.7, 4) coast then main at <0.5. Current y_vel=-0.796>-0.8, angle=+0.040>0, y=0.603<0.7. Condition 3 true, higher priority. Fire right engine (3).",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "56": {
+        "action_number": 56,
+        "action": 2,
+        "reward": 3.2622237179063065,
+        "is_planning_step": false,
+        "episode_step": 56,
+        "total_reward": 30.98331224008791,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine fired. Angle INCREASED from 0.040 to 0.057, while angular_velocity DECREASED from 0.377 to 0.338. X_velocity remains negative at -0.228.",
+            "control_status": "plan_followed - RIGHT engine executed as per plan priority to address altitude < 0.7 and horizontal drift. Although angle INCREASED (0.040 \u2192 0.057), angular_velocity DECREASED (0.377 \u2192 0.338) and x_velocity DECREASED (-0.238 \u2192 -0.228, moving closer to zero). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) y_vel<-0.8 \u2192 main, 2) angle<0 \u2192 left, 3) y<0.7 \u2192 right, 4) y>-0.8 & |angle|\u22480 & |x|\u22640.1 & y<0.5 \u2192 main. Current y_vel=-0.822<-0.8, angle=+0.057, y=0.585<0.7. Condition 1 true, so fire main (2).",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "57": {
+        "action_number": 57,
+        "action": 3,
+        "reward": -1.959746458669058,
+        "is_planning_step": false,
+        "episode_step": 57,
+        "total_reward": 29.02356578141885,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine fired. Y_velocity INCREASED from -0.822 to -0.783 (slowing descent), altitude decreased to 0.567, angle increased to 0.074, and angular_velocity slightly increased to 0.338.",
+            "control_status": "plan_followed - MAIN engine executed to slow descent as y_velocity was below -0.8 threshold. Y_velocity INCREASED as intended (-0.822 \u2192 -0.783). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) y_vel<-0.8 \u2192 main, 2) angle<0 \u2192 left, 3) y<0.7 \u2192 right, 4) coast then main at y<0.5. Current y_vel=-0.783>-0.8, angle=+0.074, y=0.567<0.7. Condition 3 true \u2192 fire right (3).",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "58": {
+        "action_number": 58,
+        "action": 2,
+        "reward": 3.7068733456886322,
+        "is_planning_step": false,
+        "episode_step": 58,
+        "total_reward": 32.73043912710748,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle INCREASED from 0.074 to 0.088, angular_velocity DECREASED from 0.338 to 0.290, and x_velocity INCREASED (less negative) from -0.233 to -0.221.",
+            "control_status": "plan_followed - RIGHT engine executed per plan step 3 (altitude < 0.7) to reduce leftward drift and provide rightward thrust. X_velocity INCREASED (-0.233 \u2192 -0.221), successfully reducing leftward drift. However, angle INCREASED (0.074 \u2192 0.088). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) y_vel<-0.8 \u2192 main, 2) angle<0 \u2192 left, 3) y<0.7 \u2192 right, 4) coast then main at y<0.5. Current y_vel=-0.809<-0.8, angle=+0.088, y=0.549<0.7. Condition 1 highest priority \u2192 fire main (2).",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "59": {
+        "action_number": 59,
+        "action": 3,
+        "reward": -1.9967867459828301,
+        "is_planning_step": false,
+        "episode_step": 59,
+        "total_reward": 30.73365238112465,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED (became less negative) from -0.809 to -0.768, altitude decreased to 0.531, angle INCREASED from 0.088 to 0.103, and angular_velocity INCREASED from 0.290 to 0.295.",
+            "control_status": "plan_followed - MAIN engine executed per plan conditional (y_vel < -0.8) to slow descent. Y_velocity INCREASED as intended (-0.809 \u2192 -0.768). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) y_vel<-0.8 \u2192 main, 2) angle<0 \u2192 left, 3) y<0.7 \u2192 right, 4) coast then main at y<0.5. Current y_vel=-0.768>-0.8, angle=+0.103, y=0.531<0.7. Condition 3 highest priority \u2192 fire right engine (3).",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "60": {
+        "action_number": 60,
+        "action": 3,
+        "reward": -1.7951644829683733,
+        "is_planning_step": false,
+        "episode_step": 60,
+        "total_reward": 28.938487898156275,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle INCREASED from 0.103 to 0.116, angular_velocity DECREASED from 0.295 to 0.262, and x_velocity INCREASED (less negative) from -0.225 to -0.217.",
+            "control_status": "plan_followed - RIGHT engine executed to reduce leftward drift (x_velocity) and manage rotation. X_velocity INCREASED toward zero (-0.225 \u2192 -0.217) and angular_velocity DECREASED as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) y_vel<-0.8 \u2192 main, 2) angle<0 \u2192 left, 3) y<0.7 \u2192 right, 4) coast then main at y<0.5. Current y_vel=-0.794>-0.8, angle=+0.116, y=0.514<0.7. Condition 3 true, others false. Fire right engine (3).",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "61": {
+        "action_number": 61,
+        "action": 2,
+        "reward": 0.17626653727570557,
+        "is_planning_step": true,
+        "episode_step": 61,
+        "total_reward": 29.11475443543198,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle INCREASED from 0.116 to 0.128, angular_velocity DECREASED from 0.262 to 0.226, and x_velocity INCREASED (less negative) from -0.217 to -0.208 at y=0.495.",
+            "control_status": "plan_followed - RIGHT engine executed as planned for drift correction. X_velocity INCREASED towards zero (-0.217 \u2192 -0.208) and angular_velocity DECREASED (0.262 \u2192 0.226), though tilt increased slightly. Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander at y\u22480.50, descending fast (y_velocity\u2248-0.82). Angle\u2248+0.13 rad (right tilt) with angular_velocity\u22480.23 decreasing. x_position\u2248-0.166, x_velocity\u2248-0.21 (significant leftward drift). No leg contact.",
+            "identified_issues": [
+                {
+                    "issue": "Fast descent (y_velocity below -0.8)",
+                    "recommended_solution": "fire main engine in short bursts to raise y_velocity above -0.8",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Right tilt angle \u22480.13 rad",
+                    "recommended_solution": "fire left engine briefly to rotate toward zero",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire main engine in short bursts to keep descent speed safe, 2. If angle remains rightward, fire left engine briefly to bring angle toward zero, 3. Fire right engine for a brief pulse to add rightward thrust and reduce leftward drift, 4. Coast while y_velocity > -0.8, angle near zero, and x_position within \u00b10.1, 5. When altitude drops below 0.5, fire main engine for a soft touchdown",
+            "plan_reasoning": "Maintain the established sequence: first control vertical speed, then correct orientation, then counter drift, and finally achieve a gentle landing."
+        }
+    },
+    "62": {
+        "action_number": 62,
+        "action": 2,
+        "reward": 0.3051818707728387,
+        "is_planning_step": false,
+        "episode_step": 62,
+        "total_reward": 29.419936306204818,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity DECREASED (-0.821 \u2192 -0.823) and altitude is now 0.477. Angle INCREASED from 0.128 to 0.139, and angular_velocity INCREASED from 0.226 to 0.238.",
+            "control_status": "plan_deviated - Plan wanted descent control and drift correction, but Control triggered 'Failsafe: using main engine'. Despite main engine use, y_velocity DECREASED marginally (-0.821 \u2192 -0.823) and tilt worsened (0.128 \u2192 0.139). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main engine if y_vel\u2264-0.8. Step 5: fire main if y_pos<0.5. Current y_vel=-0.8226 (\u2264-0.8) and y_pos=0.4767 (<0.5). Step 1 higher priority, so action 2. Angle>0 but lower priority.",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "63": {
+        "action_number": 63,
+        "action": 2,
+        "reward": 1.8763300642599006,
+        "is_planning_step": false,
+        "episode_step": 63,
+        "total_reward": 31.296266370464718,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED (-0.823 \u2192 -0.817) as altitude dropped below 0.5. Angle INCREASED from 0.139 to 0.151, and angular_velocity DECREASED from 0.238 to 0.226.",
+            "control_status": "plan_followed - MAIN engine executed per plan conditions for altitude and descent speed. Y_velocity INCREASED (-0.823 \u2192 -0.817) as intended to slow the fall. However, angle continues to drift further from zero (0.139 \u2192 0.151). Continue with plan but prioritize angle correction soon."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel\u2264-0.8. Step 5: fire main if y_pos<0.5. Current y_vel=-0.817 (\u2264-0.8) and y_pos=0.458 (<0.5). Highest priority is step 1, so action 2.",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "64": {
+        "action_number": 64,
+        "action": 1,
+        "reward": -2.8344160505596947,
+        "is_planning_step": false,
+        "episode_step": 64,
+        "total_reward": 28.46185031990502,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED (-0.817 \u2192 -0.797), slowing descent. Angle INCREASED from 0.151 to 0.162, and angular_velocity INCREASED from 0.226 to 0.231.",
+            "control_status": "plan_followed - MAIN engine executed per plan conditions for descent control. Y_velocity INCREASED (-0.817 \u2192 -0.797) as intended. However, angle continues to INCREASE (0.151 \u2192 0.162) and is drifting further from zero. Continue with plan but stabilize angle immediately."
+        },
+        "control": {
+            "reflection": "Plan step 1: fire main if y_vel\u2264-0.8 (false). Step 2: angle>0 (true) \u2192 fire left engine. Step 3: leftward drift (true) but lower priority. Step 4: y_vel>-0.8 true but angle not near zero. Step 5: altitude<0.5 true but lower priority. Action 1.",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "65": {
+        "action_number": 65,
+        "action": 2,
+        "reward": 3.3104839339957666,
+        "is_planning_step": false,
+        "episode_step": 65,
+        "total_reward": 31.772334253900787,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle INCREASED from 0.162 to 0.176. Angular_velocity INCREASED from 0.231 to 0.279. Y_velocity DECREASED from -0.797 to -0.826.",
+            "control_status": "plan_followed - LEFT engine executed to reduce rightward tilt (angle: 0.162). However, angle INCREASED (0.162 \u2192 0.176) and angular_velocity INCREASED (0.231 \u2192 0.279), moving further from upright (0.0). Plan strategy ineffective for orientation correction. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "66": {
+        "action_number": 66,
+        "action": 1,
+        "reward": -3.086606859649122,
+        "is_planning_step": false,
+        "episode_step": 66,
+        "total_reward": 28.685727394251664,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.826 to -0.785. Angle INCREASED from 0.176 to 0.190, and angular_velocity INCREASED from 0.279 to 0.282.",
+            "control_status": "plan_followed - MAIN engine executed per plan step 1 (fire main engine bursts) and step 5 (altitude < 0.5). Y_velocity INCREASED as intended (-0.826 \u2192 -0.785), slowing the descent. However, angle continues to drift further from zero. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1) main if fast descent, 2) left if rightward angle, 3) right if leftward drift, 4) coast if safe, 5) main if <0.5. Current angle=0.190>0, so cond2 true; cond3 also true but lower priority. Choose left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "67": {
+        "action_number": 67,
+        "action": 2,
+        "reward": 1.4979853661266815,
+        "is_planning_step": false,
+        "episode_step": 67,
+        "total_reward": 30.183712760378345,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine (Action 1) executed. Angle INCREASED from 0.190 to 0.207 (falling further right), and angular_velocity INCREASED from 0.282 to 0.328.",
+            "control_status": "plan_followed - LEFT engine executed per plan step 2 to correct rightward tilt. However, the action was ineffective as angle INCREASED (0.190 \u2192 0.207, got larger) and angular_velocity INCREASED (0.282 \u2192 0.328). Plan strategy ineffective. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "68": {
+        "action_number": 68,
+        "action": 2,
+        "reward": 1.6095786243902637,
+        "is_planning_step": false,
+        "episode_step": 68,
+        "total_reward": 31.793291384768608,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.813 to -0.782, angle INCREASED from 0.207 to 0.223, angular_velocity DECREASED from 0.328 to 0.316.",
+            "control_status": "plan_followed - MAIN engine executed per plan step 5 (altitude 0.368 < 0.5) to ensure soft touchdown. Y_velocity INCREASED as intended (-0.813 \u2192 -0.782, slowed descent). Orientation remains an issue as angle INCREASED (0.207 \u2192 0.223). Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "69": {
+        "action_number": 69,
+        "action": 2,
+        "reward": -1.3483764791844977,
+        "is_planning_step": false,
+        "episode_step": 69,
+        "total_reward": 30.44491490558411,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.782 to -0.756. Angle INCREASED from 0.223 to 0.239, angular_velocity INCREASED from 0.316 to 0.326.",
+            "control_status": "plan_followed - MAIN engine executed as per plan step 5 for altitude < 0.5. Y_velocity INCREASED as intended (-0.782 \u2192 -0.756), successfully slowing descent. However, orientation continues to degrade as angle INCREASED (0.223 \u2192 0.239) and angular_velocity INCREASED (0.316 \u2192 0.326). Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "70": {
+        "action_number": 70,
+        "action": 1,
+        "reward": -3.4177541479814395,
+        "is_planning_step": false,
+        "episode_step": 70,
+        "total_reward": 27.02716075760267,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.756 to -0.755. Angle INCREASED from 0.239 to 0.255, angular_velocity DECREASED from 0.326 to 0.313.",
+            "control_status": "plan_followed - MAIN engine executed per plan for soft touchdown (altitude < 0.5). Y_velocity INCREASED slightly (-0.756 \u2192 -0.755), slowing descent. However, angle continues to INCREASE (0.239 \u2192 0.255), deviating further from upright. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1 main bursts, 2 if angle right fire left, 3 if left drift fire right, 4 coast when y_vel>-0.8, angle\u22480, x\u22480, 5 when y<0.5 fire main. Current: y_pos 0.334<0.5, angle 0.255>0, x -0.188<-0.1. Conditions 2,3,5 true; highest priority 2. Fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "71": {
+        "action_number": 71,
+        "action": 2,
+        "reward": 0.5808675040962725,
+        "is_planning_step": true,
+        "episode_step": 71,
+        "total_reward": 27.60802826169894,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine (Action 1) executed. Angle INCREASED from 0.255 to 0.272, and angular_velocity INCREASED from 0.313 to 0.353. Y_velocity DECREASED from -0.755 to -0.783.",
+            "control_status": "plan_followed - LEFT engine executed to reduce rightward tilt per plan. However, the action was INEFFECTIVE as both angle INCREASED (0.255 \u2192 0.272) and angular_velocity INCREASED (0.313 \u2192 0.353). Revise plan strategy."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander at y\u22480.32, descending at y_velocity\u2248-0.78 (near the -0.8 safety limit). Angle\u2248+0.27 rad (right tilt) with angular_velocity\u22480.35 rad/s increasing after left-engine fire. x_position\u2248-0.19 (left of centre) with x_velocity\u2248-0.33 (moving left). No leg contact.",
+            "identified_issues": [
+                {
+                    "issue": "Descent speed approaching unsafe limit",
+                    "recommended_solution": "fire main engine in short bursts to keep y_velocity > -0.8",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Rightward tilt and growing angular velocity",
+                    "recommended_solution": "use right orientation engine briefly to produce opposite torque and reduce angle",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire main engine in short bursts to maintain a safe vertical speed, 2. Fire right engine briefly to counter the right tilt and damp angular velocity, 3. Once angle is near zero, fire left engine briefly to add rightward thrust and reduce leftward drift, 4. Coast while y_velocity > -0.8, angle \u22480, and x_position within \u00b10.1, 5. When altitude drops below 0.5, fire main engine for a soft touchdown",
+            "plan_reasoning": "First secure vertical speed, then correct orientation with the opposite side engine (since left engine proved ineffective), then address horizontal drift before the final soft landing."
+        }
+    },
+    "72": {
+        "action_number": 72,
+        "action": 2,
+        "reward": 1.1610703359517458,
+        "is_planning_step": false,
+        "episode_step": 72,
+        "total_reward": 28.769098597650686,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.783 to -0.762 (slower descent). Angle INCREASED from 0.272 to 0.290, and angular_velocity INCREASED from 0.353 to 0.360.",
+            "control_status": "plan_deviated - Plan wanted side engine thrust to correct orientation, but Control executed MAIN engine as a failsafe to slow descent (altitude 0.300 < 0.5). Vertical speed IMPROVED (-0.783 \u2192 -0.762), but angle worsened. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "73": {
+        "action_number": 73,
+        "action": 2,
+        "reward": 1.4100825819469491,
+        "is_planning_step": false,
+        "episode_step": 73,
+        "total_reward": 30.179181179597634,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.762 to -0.727 (slower descent). Angle INCREASED from 0.290 to 0.308, and angular_velocity INCREASED from 0.360 to 0.365.",
+            "control_status": "plan_deviated - Plan called for side engine orientation corrections, but Control executed MAIN engine as a 'failsafe' to reduce descent speed. Y_velocity INCREASED (-0.762 \u2192 -0.727) as intended, but angle continues to worsen (0.290 \u2192 0.308). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "74": {
+        "action_number": 74,
+        "action": 2,
+        "reward": 0.11262656152835576,
+        "is_planning_step": false,
+        "episode_step": 74,
+        "total_reward": 30.29180774112599,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity increased from -0.727 to -0.692, angle increased from 0.308 to 0.327, and angular_velocity increased from 0.365 to 0.381.",
+            "control_status": "plan_deviated - Plan wanted side engine orientation correction, but Control executed main engine as a 'failsafe' to further reduce descent speed. Y_velocity INCREASED (-0.727 \u2192 -0.692), but angle worsened notably (0.308 \u2192 0.327). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "75": {
+        "action_number": 75,
+        "action": 2,
+        "reward": -0.9894285592277072,
+        "is_planning_step": false,
+        "episode_step": 75,
+        "total_reward": 29.30237918189828,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED (became less negative) from -0.692 to -0.654. Angle INCREASED from 0.327 to 0.346, while angular_velocity DECREASED slightly from 0.381 to 0.377.",
+            "control_status": "plan_deviated - Plan suggested orientation correction, but Control again executed main engine as a 'failsafe' to manage descent speed. While y_velocity is improving (-0.692 \u2192 -0.654), the angle is getting worse (0.327 \u2192 0.346). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "76": {
+        "action_number": 76,
+        "action": 3,
+        "reward": -2.3547932259394018,
+        "is_planning_step": false,
+        "episode_step": 76,
+        "total_reward": 26.94758595595888,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED (became less negative) from -0.654 to -0.645. Angle INCREASED from 0.346 to 0.366, and angular_velocity INCREASED from 0.377 to 0.389.",
+            "control_status": "plan_deviated - Plan wanted side engine adjustments to correct the tilt, but Control executed main engine again as a 'failsafe'. While y_velocity is slightly improving (-0.654 \u2192 -0.645), the angle is steadily INCREASED (0.346 \u2192 0.366) and angular_velocity is also INCREASED (0.377 \u2192 0.389), worsening the tilt. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan: 1 y_vel<-0.8 main, 2 angle>0 right, 3 angle\u22480 left, 4 coast y_vel>-0.8, angle\u22480, x\u22480, 5 y_pos<0.5 main. Current y_vel=-0.645>-0.8, angle=0.366>0, so cond2 true. Choose right engine (3) to counter tilt.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "77": {
+        "action_number": 77,
+        "action": 3,
+        "reward": -2.469990178055467,
+        "is_planning_step": false,
+        "episode_step": 77,
+        "total_reward": 24.47759577790341,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT orientation engine executed. Angle INCREASED from 0.366 to 0.383, but angular_velocity DECREASED from 0.389 to 0.342.",
+            "control_status": "plan_followed - RIGHT orientation engine executed to counter right tilt. While the numerical angle INCREASED (0.366 \u2192 0.383), the angular_velocity DECREASED as intended (0.389 \u2192 0.342), indicating the rotation is slowing down. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1 y_vel<-0.8 main, 2 angle>0 right, 3 angle\u22480 left, 4 coast y_vel>-0.8 angle\u22480 x\u22480, 5 y_pos<0.5 main. Current y_vel=-0.669>-0.8, angle=0.383>0, so cond2 true. Use right engine (3) to counter tilt.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "78": {
+        "action_number": 78,
+        "action": 3,
+        "reward": -2.2529774427693483,
+        "is_planning_step": false,
+        "episode_step": 78,
+        "total_reward": 22.22461833513406,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle INCREASED from 0.383 to 0.398, while angular_velocity DECREASED from 0.342 to 0.307.",
+            "control_status": "plan_followed - RIGHT engine executed to correct orientation. Angle INCREASED (0.383 \u2192 0.398), but angular_velocity DECREASED (0.342 \u2192 0.307), showing progress in stabilizing the rotation. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1 y_vel<-0.8 main, 2 angle>0 right, 3 angle\u22480 left, 4 coast y_vel>-0.8 angle\u22480 x\u22480, 5 y_pos<0.5 main. Current y_vel=-0.694>-0.8, angle=0.398>0, so cond2 true. Use right engine (3) to counter tilt.",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "79": {
+        "action_number": 79,
+        "action": 2,
+        "reward": -0.8645407871588191,
+        "is_planning_step": false,
+        "episode_step": 79,
+        "total_reward": 21.36007754797524,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine executed. Angle INCREASED from 0.398 to 0.412, while angular_velocity DECREASED from 0.307 to 0.268. Y_position dropped to 0.193.",
+            "control_status": "plan_followed - RIGHT engine executed as planned to counter right tilt. While angle INCREASED (0.398 \u2192 0.412), the angular_velocity DECREASED significantly (0.307 \u2192 0.268), indicating the rotation is being slowed as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "80": {
+        "action_number": 80,
+        "action": 3,
+        "reward": -2.4100831723247027,
+        "is_planning_step": false,
+        "episode_step": 80,
+        "total_reward": 18.949994375650537,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity increased from -0.718 to -0.716 (decelerating), angle INCREASED from 0.412 to 0.426, and angular_velocity INCREASED from 0.268 to 0.284.",
+            "control_status": "plan_deviated - Plan wanted right engine to correct tilt, but Control executed main engine as a 'Failsafe' to manage descent. Vertical speed slightly IMPROVED (-0.718 \u2192 -0.716), but angle worsened (0.412 \u2192 0.426). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan: fire right engine to counter right tilt (condition 2). Current angle=0.426>0, so condition 2 true. Altitude<0.5 triggers condition 5, but priority 2 is higher. Choose right engine (3).",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "81": {
+        "action_number": 81,
+        "action": 1,
+        "reward": -4.099470165091417,
+        "is_planning_step": true,
+        "episode_step": 81,
+        "total_reward": 14.850524210559119,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT orientation engine executed. Angle INCREASED from 0.426 to 0.438, and angular_velocity DECREASED from 0.284 to 0.250. Y_velocity decreased from -0.716 to -0.740.",
+            "control_status": "plan_followed - RIGHT engine executed as planned to counter right tilt. While angular_velocity DECREASED (0.284 \u2192 0.250), the actual angle significantly INCREASED (0.426 \u2192 0.438, moving further from zero). Plan strategy regarding orientation correction is currently ineffective. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan: step2 left engine to counter right tilt. Current angle=0.438>0.05, so step2 true. Step1 not triggered (y_vel>-0.8). Step5 not triggered. Choose left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander at y\u22480.16, descending at y_velocity\u2248-0.74 (close to the -0.8 safety limit). Angle\u2248+0.44 rad (right tilt) with angular_velocity\u22480.25 rad/s, both increasing despite recent right-engine fire. x_position\u2248-0.23 (left of centre) with x_velocity\u2248-0.39 (moving left). No leg contact.",
+            "identified_issues": [
+                {
+                    "issue": "Descent speed nearing unsafe threshold",
+                    "recommended_solution": "fire main engine in short bursts to keep y_velocity > -0.8",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Rightward tilt and growing angular velocity",
+                    "recommended_solution": "use left orientation engine to generate counter-clockwise torque and damp rotation",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire main engine in brief bursts to maintain a safe vertical speed, 2. Fire left engine briefly to counter the right tilt and reduce angular velocity, 3. If angle remains above 0.05, fire left engine again until angle is near zero, 4. Once upright, fire right engine briefly to add rightward thrust and curb leftward drift, 5. Coast while y_velocity > -0.8, angle \u22480, and x_position within \u00b10.1, then fire main engine for a soft touchdown when altitude < 0.5",
+            "plan_reasoning": "First secure vertical speed, then correct the worsening right tilt with the opposite side engine, address horizontal drift once orientation is stable, and finish with a gentle landing."
+        }
+    },
+    "82": {
+        "action_number": 82,
+        "action": 1,
+        "reward": -4.106612548640526,
+        "is_planning_step": false,
+        "episode_step": 82,
+        "total_reward": 10.743911661918592,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle INCREASED from 0.438 to 0.453, and angular_velocity INCREASED from 0.250 to 0.301. Y_velocity decreased from -0.740 to -0.771.",
+            "control_status": "plan_followed - LEFT engine executed to counter right tilt. However, angle INCREASED (0.438 \u2192 0.453, got larger) and angular_velocity INCREASED (0.250 \u2192 0.301). The action is currently counter-productive for stabilization. Continue with plan or re-evaluate torque direction."
+        },
+        "control": {
+            "reflection": "Plan: step2 left engine to counter right tilt (priority 2). Current angle=0.453>0.05, so step2 true. Step3 also true but lower priority. Step1 not triggered. Choose left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "83": {
+        "action_number": 83,
+        "action": 2,
+        "reward": -1.6827013843234682,
+        "is_planning_step": false,
+        "episode_step": 83,
+        "total_reward": 9.061210277595123,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle INCREASED from 0.453 to 0.470, and angular_velocity INCREASED from 0.301 to 0.337. Y_velocity decreased from -0.771 to -0.800.",
+            "control_status": "plan_followed - LEFT engine executed to counter right tilt (angle > 0.05). However, angle INCREASED (0.453 \u2192 0.470) and angular_velocity INCREASED (0.301 \u2192 0.337). Action is ineffective at stabilizing orientation. Re-evaluate plan due to persistent physics anomaly."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "84": {
+        "action_number": 84,
+        "action": 2,
+        "reward": -1.9340118044370513,
+        "is_planning_step": false,
+        "episode_step": 84,
+        "total_reward": 7.127198473158072,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED from -0.799 to -0.779, angle INCREASED from 0.470 to 0.487, and angular_velocity DECREASED from 0.337 to 0.333.",
+            "control_status": "plan_deviated - Plan wanted LEFT engine to correct tilt, but Control executed MAIN engine as a failsafe. Y_velocity INCREASED (-0.799 \u2192 -0.779) helping slow descent, but angle INCREASED (0.470 \u2192 0.487) further from target. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "85": {
+        "action_number": 85,
+        "action": 2,
+        "reward": -3.5647014837843356,
+        "is_planning_step": false,
+        "episode_step": 85,
+        "total_reward": 3.562496989373736,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED from -0.779 to -0.754, angle INCREASED from 0.487 to 0.503, angular_velocity DECREASED from 0.333 to 0.331.",
+            "control_status": "plan_deviated - Plan wanted LEFT engine to correct tilt, but Control executed MAIN engine instead as a failsafe. Y_velocity INCREASED (-0.779 \u2192 -0.754) effectively slowing descent, but angle INCREASED (0.487 \u2192 0.503) away from upright target. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "86": {
+        "action_number": 86,
+        "action": 2,
+        "reward": -4.270240948083074,
+        "is_planning_step": false,
+        "episode_step": 86,
+        "total_reward": -0.7077439587093375,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity DECREASED from -0.754 to -0.761, angle INCREASED from 0.503 to 0.520, and angular_velocity DECREASED from 0.331 to 0.327.",
+            "control_status": "plan_deviated - Plan wanted side engine for angle correction, but Control executed MAIN engine again as a failsafe. However, y_velocity DECREASED (-0.754 \u2192 -0.761, falling faster) and angle INCREASED (0.503 \u2192 0.520) further from upright. Action was ineffective. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "87": {
+        "action_number": 87,
+        "action": 2,
+        "reward": -4.05391783331122,
+        "is_planning_step": false,
+        "episode_step": 87,
+        "total_reward": -4.761661792020558,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity DECREASED from -0.761 to -0.767, angle INCREASED from 0.520 to 0.536, and angular_velocity DECREASED from 0.327 to 0.315.",
+            "control_status": "plan_deviated - Plan wanted side engine for angle correction, but Control executed MAIN engine again as a failsafe. Result was ineffective as y_velocity DECREASED (-0.761 \u2192 -0.767, falling faster) and angle INCREASED (0.520 \u2192 0.536) further from upright. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "88": {
+        "action_number": 88,
+        "action": 2,
+        "reward": -3.375217698385984,
+        "is_planning_step": false,
+        "episode_step": 88,
+        "total_reward": -8.136879490406542,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity DECREASED from -0.767 to -0.770, angle INCREASED from 0.536 to 0.551, and angular_velocity DECREASED from 0.315 to 0.309.",
+            "control_status": "plan_deviated - Plan wanted side engine for angle correction, but Control executed MAIN engine instead as a failsafe. Result was ineffective as y_velocity DECREASED (-0.767 \u2192 -0.770, falling faster) and angle INCREASED (0.536 \u2192 0.551) further away from target. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "89": {
+        "action_number": 89,
+        "action": 2,
+        "reward": -3.3666805709201695,
+        "is_planning_step": false,
+        "episode_step": 89,
+        "total_reward": -11.503560061326713,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED from -0.770 to -0.763 (slowing descent), angle INCREASED from 0.551 to 0.567, and angular_velocity INCREASED from 0.309 to 0.311.",
+            "control_status": "plan_deviated - Plan prioritized side engine for tilt correction, but Control executed MAIN engine instead as a 'failsafe'. While y_velocity INCREASED (-0.770 \u2192 -0.763), the angle INCREASED (0.551 \u2192 0.567) further from zero, violating the stability goal. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "90": {
+        "action_number": 90,
+        "action": 2,
+        "reward": -2.9158270908173334,
+        "is_planning_step": false,
+        "episode_step": 90,
+        "total_reward": -14.419387152144047,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.763 to -0.732 (slowing descent), while angle INCREASED from 0.567 to 0.582 and angular_velocity INCREASED from 0.311 to 0.314.",
+            "control_status": "plan_deviated - Plan required LEFT engine to correct the 0.567 rad tilt, but Control executed MAIN engine instead as a 'failsafe'. While descent speed improved, the tilt angle INCREASED (0.567 \u2192 0.582, getting larger) and horizontal drift worsened. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "91": {
+        "action_number": 91,
+        "action": 2,
+        "reward": -5.897041852201215,
+        "is_planning_step": true,
+        "episode_step": 91,
+        "total_reward": -20.316429004345263,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine (Action 2) executed. Y_velocity INCREASED from -0.732 to -0.700 (slowing descent), while angle INCREASED from 0.582 to 0.599 and angular_velocity INCREASED from 0.314 to 0.330. Lander is now at y=-0.01 (below ground level/landing surface).",
+            "control_status": "plan_deviated - Plan required LEFT engine to correct tilt, but Control continues to execute MAIN engine as a 'failsafe'. While y_velocity is improving (-0.732 \u2192 -0.700), the angle is getting worse (0.582 \u2192 0.599, INCREASED) and the lander has technically reached ground level (y=-0.01) while tilted. Re-evaluate plan immediately."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander is just below ground (y\u2248-0.01) with a rapid descent (y_velocity\u2248-0.70, just above the -0.8 safety limit). Angle is large rightward (~0.60 rad) and angular velocity is increasing (~0.33 rad/s). Horizontal position is left of centre (x\u2248-0.28) with a strong leftward drift (x_velocity\u2248-0.69). No legs are in contact.",
+            "identified_issues": [
+                {
+                    "issue": "Descent speed approaching unsafe limit while already at ground level",
+                    "recommended_solution": "fire main engine in short, controlled bursts to keep y_velocity > -0.8 and provide a gentle upward push",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Excessive rightward tilt and growing angular velocity",
+                    "recommended_solution": "use left orientation engine for a longer, sustained burn to generate counter-clockwise torque and damp rotation",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire main engine in brief bursts to maintain a safe vertical speed and gently lift the craft, 2. Switch to a sustained left-engine burn until the angle drops below 0.05 rad and angular velocity is near zero, 3. If horizontal drift remains leftward, fire right engine briefly to add rightward thrust, 4. Coast while y_velocity > -0.8, angle \u22480 and x_position within \u00b10.1, then fire main engine for a soft touchdown when altitude < 0.5",
+            "plan_reasoning": "First secure vertical speed to avoid a crash, then correct the worsening tilt with the opposite side engine, address remaining drift, and finish with a gentle landing."
+        }
+    },
+    "92": {
+        "action_number": 92,
+        "action": 2,
+        "reward": -3.84403734708535,
+        "is_planning_step": false,
+        "episode_step": 92,
+        "total_reward": -24.160466351430614,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED from -0.700 to -0.692. Angle INCREASED from 0.599 to 0.615 and angular_velocity DECREASED from 0.330 to 0.317. Altitude is now -0.025 (below ground level).",
+            "control_status": "plan_followed - Main engine executed per step 1 of plan to maintain safe vertical speed. Y_velocity INCREASED (-0.700 \u2192 -0.692). However, angle continues to INCREASE (0.599 \u2192 0.615) despite plan goals to reduce it, and the lander has descended below the target y=0. Continue with plan steps to correct tilt."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "93": {
+        "action_number": 93,
+        "action": 2,
+        "reward": 4.566520905997931,
+        "is_planning_step": false,
+        "episode_step": 93,
+        "total_reward": -19.593945445432684,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity DECREASED from -0.692 to -0.694. Angle INCREASED from 0.615 to 0.631, and angular_velocity INCREASED from 0.317 to 0.329. Altitude is -0.041.",
+            "control_status": "plan_followed - Main engine executed to maintain vertical speed. However, y_velocity slightly DECREASED (-0.692 \u2192 -0.694) and angle DEVIATED further from target, INCREASED (0.615 \u2192 0.631). Current altitude is below surface level (y=-0.041). Re-evaluate plan strategy."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "94": {
+        "action_number": 94,
+        "action": 2,
+        "reward": -4.1845418214490335,
+        "is_planning_step": false,
+        "episode_step": 94,
+        "total_reward": -23.77848726688172,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity increased from -0.694 to -0.678 (decelerating). Angle increased from 0.631 to 0.648, and angular_velocity decreased slightly from 0.329 to 0.328. Right leg contact detected (1).",
+            "control_status": "plan_followed - Main engine executed to maintain vertical speed. Y_velocity INCREASED (-0.694 \u2192 -0.678) as intended. However, angle INCREASED (0.631 \u2192 0.648) further from upright. Right leg contact achieved. Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "95": {
+        "action_number": 95,
+        "action": 2,
+        "reward": -2.081849553215977,
+        "is_planning_step": false,
+        "episode_step": 95,
+        "total_reward": -25.860336820097697,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED (-0.678 \u2192 -0.620), reducing descent speed. Angle DECREASED (0.648 \u2192 0.645) and angular_velocity DECREASED (0.328 \u2192 -0.060). Right leg remains in contact.",
+            "control_status": "plan_followed - Main engine executed to manage descent speed as planned. Y_velocity INCREASED (-0.678 \u2192 -0.620). Angular_velocity significantly DECREASED (0.328 \u2192 -0.060), halting the worsening tilt. Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "96": {
+        "action_number": 96,
+        "action": 2,
+        "reward": -0.29225317194563444,
+        "is_planning_step": false,
+        "episode_step": 96,
+        "total_reward": -26.152589992043332,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED (-0.620 \u2192 -0.563), further slowing descent. Angle DECREASED (0.645 \u2192 0.623) and angular_velocity became more negative (-0.060 \u2192 -0.436). Right leg contact maintained.",
+            "control_status": "plan_followed - Main engine executed as planned for descent control. Y_velocity INCREASED (-0.620 \u2192 -0.563) and angle DECREASED (0.645 \u2192 0.623, moving closer to 0). Action effective. Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "97": {
+        "action_number": 97,
+        "action": 2,
+        "reward": -0.3448199724488063,
+        "is_planning_step": false,
+        "episode_step": 97,
+        "total_reward": -26.49740996449214,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED (-0.563 \u2192 -0.522), slowing descent. Angle DECREASED (0.623 \u2192 0.585) and angular_velocity became more negative (-0.436 \u2192 -0.765). Right leg contact remains active at x=-0.332.",
+            "control_status": "plan_followed - Main engine executed as intended by the plan and failsafe. Y_velocity INCREASED (-0.563 \u2192 -0.522) toward ground level, and angle DECREASED (0.623 \u2192 0.585, getting closer to 0). Action remains effective for stabilization. Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "98": {
+        "action_number": 98,
+        "action": 2,
+        "reward": 8.693368704975295,
+        "is_planning_step": false,
+        "episode_step": 98,
+        "total_reward": -17.804041259516843,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED (-0.522 \u2192 -0.495), slowing descent. Angle DECREASED (0.585 \u2192 0.538) and angular_velocity became more negative (-0.765 \u2192 -0.927). Right leg contact maintained.",
+            "control_status": "plan_followed - Main engine executed per plan and failsafe. Y_velocity INCREASED (-0.522 \u2192 -0.495) and angle DECREASED (0.585 \u2192 0.538). These changes are moving the lander toward the target state. Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "99": {
+        "action_number": 99,
+        "action": 2,
+        "reward": -10.922120902750283,
+        "is_planning_step": false,
+        "episode_step": 99,
+        "total_reward": -28.726162162267126,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Angle DECREASED from 0.538 to 0.492. Y_velocity INCREASED (became less negative) from -0.495 to -0.488. Both legs are now in contact with the ground.",
+            "control_status": "plan_followed - Main engine executed per failsafe strategy. Descent speed slowed (Y_velocity -0.495 \u2192 -0.488) and angle improved (0.538 \u2192 0.492). Positive result with both legs now in contact. Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "100": {
+        "action_number": 100,
+        "action": 2,
+        "reward": -5.276858231047004,
+        "is_planning_step": false,
+        "episode_step": 100,
+        "total_reward": -34.00302039331413,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Angle DECREASED from 0.492 to 0.467, angular_velocity INCREASED (became less negative) from -0.921 to -0.498. Y_velocity INCREASED (became less negative) from -0.488 to -0.440. Right leg contact lost (1 \u2192 0).",
+            "control_status": "plan_followed - Main engine executed per plan step 1. Y_velocity IMPROVED (-0.488 \u2192 -0.440) slows descent as intended. Angle DECREASED (0.492 \u2192 0.467). Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "101": {
+        "action_number": 101,
+        "action": 1,
+        "reward": -4.971949115829573,
+        "is_planning_step": true,
+        "episode_step": 101,
+        "total_reward": -38.974969509143705,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Angle DECREASED from 0.467 to 0.461, angular_velocity INCREASED (became less negative) from -0.498 to -0.119. Y_velocity INCREASED (became less negative) from -0.440 to -0.409. Lander is currently at x=-0.379.",
+            "control_status": "plan_followed - Main engine executed per plan step 1. Y_velocity INCREASED (-0.440 \u2192 -0.409) slowing descent as intended. Angle DECREASED (0.467 \u2192 0.461) and angular_velocity is approaching zero. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan step 2: sustained left\u2011engine burn until angle <0.05 rad and rotation stabilized. Current angle=0.461>0.05, angular_velocity\u2248-0.12 not near zero. Condition true, so fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander is below ground level (y\u2248-0.14) with a modest descent speed (y_velocity\u2248-0.41, safely above the -0.8 crash threshold). Angle is right-tilted about 0.46 rad and angular velocity is still moving toward zero. Horizontal position is far left of the pad (x\u2248-0.38) with a strong leftward drift (x_velocity\u2248-1.20). Left leg has made contact, right leg is still airborne.",
+            "identified_issues": [
+                {
+                    "issue": "Excessive right tilt (\u22480.46 rad) risking a hard or uneven landing",
+                    "recommended_solution": "fire left orientation engine until angle drops below 0.05 rad and angular velocity nears zero",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Significant leftward drift (x\u2248-0.38, x_velocity\u2248-1.2) moving away from the pad center",
+                    "recommended_solution": "fire right orientation engine briefly to add rightward thrust after angle is corrected",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire main engine in short bursts to keep vertical speed safe and gently lift the craft if needed, 2. Switch to a sustained left-engine burn until the angle is <0.05 rad and rotation is stabilized, 3. Once upright, fire right engine briefly to counter the leftward drift and move toward x=0, 4. Coast while y_velocity > -0.8, angle \u22480 and x within \u00b10.1, then fire main engine for a soft touchdown when altitude is low",
+            "plan_reasoning": "First secure vertical speed to avoid a crash, then correct the dangerous tilt with the opposite side engine, address remaining horizontal drift, and finish with a gentle landing."
+        }
+    },
+    "102": {
+        "action_number": 102,
+        "action": 1,
+        "reward": 5.1327800076291235,
+        "is_planning_step": false,
+        "episode_step": 102,
+        "total_reward": -33.84218950151458,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle INCREASED from 0.461 to 0.473, angular_velocity changed from -0.119 to +0.236 (rotating right). Y_velocity DECREASED from -0.409 to -0.420.",
+            "control_status": "plan_followed - LEFT engine executed to reduce angle per plan step 2. However, angle INCREASED (0.461 \u2192 0.473) and angular_velocity reversed to a positive rotation (+0.236), moving further from the target state of <0.05 rad. Plan strategy currently ineffective. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan step 2: sustain left\u2011engine burn until angle<0.05 rad and rotation stabilized. Current angle=0.473>0.05, angular_velocity=+0.236, so condition not met. Continue left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "103": {
+        "action_number": 103,
+        "action": 1,
+        "reward": -4.12072433042428,
+        "is_planning_step": false,
+        "episode_step": 103,
+        "total_reward": -37.96291383193886,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle INCREASED from 0.473 to 0.486, angular_velocity maintained positive rotation at 0.249. Vertical position decreased to -0.155 with both legs now in contact.",
+            "control_status": "plan_followed - LEFT engine executed per plan step 2 to reduce angle. However, angle INCREASED (0.473 \u2192 0.486) and angular_velocity INCREASED (0.236 \u2192 0.249). The orientation is moving further from the target of 0.0 despite the correct action being applied. Plan strategy ineffective. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan step 2: sustain left\u2011engine burn until angle<0.05 rad and rotation stabilized. Current angle=0.486>0.05, angular_velocity=+0.249, so condition true. Continue left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "104": {
+        "action_number": 104,
+        "action": 2,
+        "reward": -3.9089799305495943,
+        "is_planning_step": false,
+        "episode_step": 104,
+        "total_reward": -41.871893762488455,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle INCREASED from 0.486 to 0.490, while angular_velocity DECREASED from 0.249 to 0.094. Both legs remain in contact with the ground at x=-0.415.",
+            "control_status": "plan_followed - LEFT engine executed to reduce angle per plan step 2. Although angular_velocity DECREASED significantly (0.249 \u2192 0.094), the actual angle INCREASED (0.486 \u2192 0.490). The lander is rotating more slowly but still tilting further right. Plan execution is slow to show results. Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "105": {
+        "action_number": 105,
+        "action": 2,
+        "reward": -4.934907951678741,
+        "is_planning_step": false,
+        "episode_step": 105,
+        "total_reward": -46.80680171416719,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity increased (became less negative) from -0.422 to -0.378. Angle DECREASED from 0.490 to 0.487 and angular_velocity DECREASED from 0.094 to -0.061.",
+            "control_status": "plan_deviated - Plan wanted sustained LEFT engine burn (Action 1) to correct tilt, but Control executed MAIN engine (Action 2) as a failsafe. Result was effective in slowing descent (-0.422 \u2192 -0.378) and slightly improving angle (0.490 \u2192 0.487). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "106": {
+        "action_number": 106,
+        "action": 2,
+        "reward": -5.044769257264721,
+        "is_planning_step": false,
+        "episode_step": 106,
+        "total_reward": -51.85157097143191,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED (became less negative) from -0.378 to -0.366. Angle DECREASED from 0.487 to 0.481, and angular_velocity INCREASED (became more negative) from -0.061 to -0.133.",
+            "control_status": "plan_deviated - Plan wanted sustained LEFT engine burn to correct tilt, but Control executed MAIN engine instead as a failsafe. Vertical speed is slowing as intended (-0.378 \u2192 -0.366), but angle correction is slow. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "107": {
+        "action_number": 107,
+        "action": 2,
+        "reward": -15.818948495124221,
+        "is_planning_step": false,
+        "episode_step": 107,
+        "total_reward": -67.67051946655613,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED (less negative) from -0.366 to -0.336. Angle DECREASED from 0.481 to 0.475, and angular_velocity INCREASED (less negative/approaching zero) from -0.133 to -0.116.",
+            "control_status": "plan_deviated - Plan wanted sustained LEFT engine burn for angle correction, but Control executed MAIN engine again as a failsafe. Vertical descent velocity is slowing (-0.366 \u2192 -0.336), but the high angle (0.475) remains a hazard. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "108": {
+        "action_number": 108,
+        "action": 2,
+        "reward": -12.16861167832683,
+        "is_planning_step": false,
+        "episode_step": 108,
+        "total_reward": -79.83913114488296,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED (less negative) from -0.336 to -0.316. Angle DECREASED from 0.475 to 0.468, and angular_velocity DECREASED (more negative) from -0.116 to -0.133.",
+            "control_status": "plan_deviated - Plan wanted sustained LEFT engine burn for angle correction, but Control executed MAIN engine again as a failsafe. Vertical speed is stabilizing (-0.336 \u2192 -0.316), but angle remains high (0.468) and horizontal drift is increasing (-1.39 \u2192 -1.44). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "109": {
+        "action_number": 109,
+        "action": 2,
+        "reward": -3.111180058128741,
+        "is_planning_step": false,
+        "episode_step": 109,
+        "total_reward": -82.9503112030117,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity INCREASED (less negative) from -0.316 to -0.308. Angle DECREASED from 0.468 to 0.462, and angular_velocity INCREASED (less negative) from -0.133 to -0.119. Lander lost all leg contact and horizontal drift increased further to x_velocity -1.452.",
+            "control_status": "plan_deviated - Plan wanted sustained LEFT engine burn for angle correction, but Control executed MAIN engine as a failsafe. Result: angle improved slightly (0.468 \u2192 0.462) and descent is controlled, but the craft is drifting rapidly away from the pad (x=-0.485, x_vel=-1.45). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "110": {
+        "action_number": 110,
+        "action": 2,
+        "reward": -4.248314057874427,
+        "is_planning_step": false,
+        "episode_step": 110,
+        "total_reward": -87.19862526088612,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity DECREASED (more negative) from -0.308 to -0.309. Angle DECREASED from 0.462 to 0.457, and angular_velocity INCREASED (less negative) from -0.119 to -0.110. X_position moved further from target to -0.499.",
+            "control_status": "plan_deviated - Plan wanted a sustained LEFT engine burn for angle correction, but Control executed MAIN engine as a failsafe. Result was ineffective for stabilization: y_velocity DECREASED further (-0.308 \u2192 -0.309) despite thrust, and the lander continues to drift away from the pad at x=-0.499. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "111": {
+        "action_number": 111,
+        "action": 1,
+        "reward": -2.7085265876836204,
+        "is_planning_step": true,
+        "episode_step": 111,
+        "total_reward": -89.90715184856974,
+        "window_size": 10,
+        "perception": {
+            "state_description": "Main engine executed. Y_velocity increased (became less negative) from -0.309 to -0.305. Angle decreased from 0.457 to 0.451, while angular_velocity decreased (more negative) from -0.110 to -0.117. X_velocity increased (more negative) to -1.500.",
+            "control_status": "plan_deviated - Plan wanted a sustained LEFT engine burn for angle correction, but Control executed MAIN engine instead as a failsafe. Descent speed improved slightly (-0.309 \u2192 -0.305), but horizontal drift and tilt remains significant. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan: 1 main if y_vel<-0.8, 2 coast, 3 left if angle>0.05, 4 right if upright. Current y_vel=-0.305 (>-0.8), angle=0.451>0.05. Condition 3 true. Fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander is below ground level (y\u2248-0.22) with a modest descent speed (y_velocity\u2248-0.31, safely above the -0.8 crash threshold). Angle is right-tilted about 0.45 rad and angular velocity is slowly decreasing (\u2248-0.12). Horizontal position is far left of the pad (x\u2248-0.52) with a strong leftward drift (x_velocity\u2248-1.5). Both legs are still airborne.",
+            "identified_issues": [
+                {
+                    "issue": "Significant right tilt (\u22480.45 rad) risking an uneven landing",
+                    "recommended_solution": "fire main engine in short bursts to keep vertical speed safe while allowing angular velocity to decay, then apply left engine only if angle remains >0.05 rad",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Strong leftward drift (x\u2248-0.52, x_velocity\u2248-1.5) moving away from pad center",
+                    "recommended_solution": "after vertical speed is stabilized, fire right engine briefly to add rightward thrust and reduce drift",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire main engine in brief bursts to keep y_velocity > -0.8 and gently lift the craft if needed, 2. Coast while monitoring angle; let angular velocity settle toward zero, 3. If angle is still >0.05 rad, fire left engine briefly to bring it toward zero, 4. Once upright, fire right engine briefly to counter the leftward drift and move toward x=0, then coast and fire main engine for a soft touchdown when altitude is low",
+            "plan_reasoning": "First secure vertical speed to avoid a crash, then let rotation naturally damp before correcting tilt, finally address horizontal drift and finish with a gentle landing."
+        }
+    },
+    "112": {
+        "action_number": 112,
+        "action": 1,
+        "reward": -3.1802012885298425,
+        "is_planning_step": false,
+        "episode_step": 112,
+        "total_reward": -93.08735313709958,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle DECREASED from 0.451 to 0.447, and angular_velocity INCREASED (became less negative) from -0.117 to -0.079. X_position moved further from target to -0.530.",
+            "control_status": "plan_followed - LEFT engine executed per plan condition 'if angle > 0.05'. Angle DECREASED (0.451 \u2192 0.447) and rotation slowed as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1 main if y_vel<-0.8, 2 coast, 3 left if angle>0.05, 4 right if upright. Current y_vel=-0.335>-0.8 (cond1 not needed), angle=0.447>0.05 (cond3 true). Fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "113": {
+        "action_number": 113,
+        "action": 1,
+        "reward": -3.139344013664497,
+        "is_planning_step": false,
+        "episode_step": 113,
+        "total_reward": -96.22669715076408,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle DECREASED from 0.447 to 0.445, and angular_velocity INCREASED (became less negative) from -0.079 to -0.033. Y_velocity DECREASED from -0.335 to -0.365.",
+            "control_status": "plan_followed - LEFT engine executed to reduce tilt per plan condition 'if angle > 0.05'. Angle DECREASED (0.447 \u2192 0.445) and angular_velocity IMPROVED toward zero (-0.079 \u2192 -0.033). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1 main if y_vel<-0.8, 2 coast, 3 left if angle>0.05, 4 right if upright. Current y_vel=-0.365>-0.8, angle=0.445>0.05. Condition 3 applies. Fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "114": {
+        "action_number": 114,
+        "action": 1,
+        "reward": -3.6664322942640113,
+        "is_planning_step": false,
+        "episode_step": 114,
+        "total_reward": -99.8931294450281,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle DECREASED from 0.4452 to 0.4451, and angular_velocity INCREASED (moved toward zero) from -0.033 to -0.001. Y_velocity DECREASED from -0.365 to -0.394.",
+            "control_status": "plan_followed - LEFT engine executed to resolve tilt. Angle DECREASED marginally (0.4452 \u2192 0.4451) and angular_velocity effectively neutralized (-0.033 \u2192 -0.001). Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1 main if y_vel<-0.8, 2 coast, 3 left if angle>0.05, 4 right if upright. Current y_vel=-0.394>-0.8, angle=0.445>0.05. Condition 3 applies. Fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "115": {
+        "action_number": 115,
+        "action": 2,
+        "reward": 13.695813241569805,
+        "is_planning_step": false,
+        "episode_step": 115,
+        "total_reward": -86.19731620345829,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle INCREASED from 0.4451 to 0.4471, and angular_velocity INCREASED from -0.001 to 0.041. Y_velocity DECREASED from -0.394 to -0.423.",
+            "control_status": "plan_followed - LEFT engine executed to reduce angle. However, angle INCREASED (0.4451 \u2192 0.4471) and angular_velocity INCREASED (became positive 0.041). The action was ineffective in reducing tilt. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "116": {
+        "action_number": 116,
+        "action": 1,
+        "reward": -2.486461169546344,
+        "is_planning_step": false,
+        "episode_step": 116,
+        "total_reward": -88.68377737300463,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine executed. Y_velocity INCREASED from -0.423 to -0.304, angle DECREASED from 0.447 to 0.435, and angular_velocity DECREASED from +0.041 to -0.243. Right leg contact detected.",
+            "control_status": "plan_deviated - Plan wanted side engine adjustment for angle, but Control executed MAIN engine as a 'failsafe'. Descent slowed (-0.423 \u2192 -0.304) and angle IMPROVED (0.447 \u2192 0.435 closer to 0). Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan: 1. main if y_vel<-0.8, 2. coast if angle ok, 3. angle>0.05 -> left engine, 4. upright then right engine. Current y_vel=-0.304 (> -0.8), angle=0.435>0.05, ang_vel=-0.243. Condition 3 true, others false. Fire left engine (1) to reduce tilt.",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "117": {
+        "action_number": 117,
+        "action": 1,
+        "reward": 4.372792927588677,
+        "is_planning_step": false,
+        "episode_step": 117,
+        "total_reward": -84.31098444541595,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle DECREASED from 0.435 to 0.416, angular_velocity DECREASED (became more negative) from -0.243 to -0.384, and right leg contact maintained.",
+            "control_status": "plan_followed - LEFT engine executed as planned because angle 0.435 > 0.05. Angle DECREASED (0.435 \u2192 0.416) toward 0 as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1. main if y_vel<-0.8, 2. coast if angle ok, 3. angle>0.05 -> left engine, 4. upright then right engine. Current y_vel=-0.326 (> -0.8), angle=0.416>0.05, ang_vel=-0.384. Condition 3 true, others false. Fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "118": {
+        "action_number": 118,
+        "action": 1,
+        "reward": 4.0980292100518065,
+        "is_planning_step": false,
+        "episode_step": 118,
+        "total_reward": -80.21295523536415,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle DECREASED from 0.416 to 0.383, angular_velocity DECREASED (became more negative) from -0.384 to -0.653, right leg contact maintained.",
+            "control_status": "plan_followed - LEFT engine executed to reduce tilt. Angle DECREASED (0.416 \u2192 0.383) as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1. main if y_vel<-0.8, 2. coast if angle ok, 3. angle>0.05 -> left engine, 4. upright then right engine. Current y_vel=-0.306 (> -0.8), angle=0.383>0.05, ang_vel=-0.653. Condition 3 true, others false. Fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "119": {
+        "action_number": 119,
+        "action": 1,
+        "reward": 5.019286436858949,
+        "is_planning_step": false,
+        "episode_step": 119,
+        "total_reward": -75.1936687985052,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle DECREASED from 0.383 to 0.336, angular_velocity DECREASED (became more negative) from -0.653 to -0.948, right leg contact remains active.",
+            "control_status": "plan_followed - LEFT engine executed as planned to correct positive tilt. Angle DECREASED (0.383 \u2192 0.336) as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1. main if y_vel<-0.8, 2. coast if angle ok, 3. angle>0.05 -> left engine, 4. upright then right engine. Current y_vel=-0.293 (> -0.8), angle=0.336>0.05, ang_vel=-0.948. Condition 3 true, others false. Fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "120": {
+        "action_number": 120,
+        "action": 1,
+        "reward": 6.763065112091085,
+        "is_planning_step": false,
+        "episode_step": 120,
+        "total_reward": -68.43060368641412,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle DECREASED from 0.336 to 0.273, angular_velocity DECREASED (became more negative) from -0.948 to -1.257, right_leg_contact=1.",
+            "control_status": "plan_followed - LEFT engine executed to correct positive tilt. Angle DECREASED (0.336 \u2192 0.273) as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1. main if y_vel<-0.8, 2. coast if angle ok, 3. angle>0.05 -> left engine, 4. upright then right engine. Current y_vel=-0.289 (> -0.8), angle=0.273>0.05, ang_vel=-1.257. Condition 3 true, others false. Fire left engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "121": {
+        "action_number": 121,
+        "action": 1,
+        "reward": 7.504913627373896,
+        "is_planning_step": true,
+        "episode_step": 121,
+        "total_reward": -60.92569005904022,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle DECREASED from 0.273 to 0.194, angular_velocity DECREASED (became more negative) from -1.257 to -1.579, right_leg_contact=1.",
+            "control_status": "plan_followed - LEFT engine executed to correct positive tilt. Angle DECREASED (0.273 \u2192 0.194) as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: 1. LEFT if angle>0.05 or spin. Current angle=0.194>0.05, ang_vel=-1.58. Condition 1 true, others false. Fire LEFT engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        },
+        "planning": {
+            "situation_analysis": "Lander is low (y\u2248-0.29) with a safe descent speed (y_velocity\u2248-0.29 > -0.8). It is still right-tilted about 0.19 rad and spinning clockwise fast (angular_velocity\u2248-1.58). Horizontal position is far left of the pad (x\u2248-0.67) with strong leftward drift (x_velocity\u2248-1.5). Right leg is in contact, left leg is not.",
+            "identified_issues": [
+                {
+                    "issue": "Right tilt and high clockwise spin risking an uneven landing",
+                    "recommended_solution": "continue firing LEFT engine until angle <0.05 rad and angular velocity is near zero",
+                    "priority_level": 1
+                },
+                {
+                    "issue": "Strong leftward drift moving away from pad center",
+                    "recommended_solution": "once upright, fire RIGHT engine briefly to add rightward thrust and reduce drift",
+                    "priority_level": 2
+                }
+            ],
+            "next_planned_actions": "1. Fire LEFT engine in short bursts to damp the clockwise spin and bring the angle toward zero, 2. Coast while monitoring angle and angular velocity; stop LEFT burns when angle <0.05 rad and rotation is stable, 3. Fire RIGHT engine briefly to counter the leftward drift and move toward x=0, 4. Use MAIN engine in brief bursts only if y_velocity approaches -0.8 or altitude becomes critical, then coast for a soft touchdown",
+            "plan_reasoning": "Maintain vertical safety first, then eliminate rotation with the same LEFT-engine strategy, and finally correct horizontal offset before the final gentle landing."
+        }
+    },
+    "122": {
+        "action_number": 122,
+        "action": 1,
+        "reward": 7.867807585617158,
+        "is_planning_step": false,
+        "episode_step": 122,
+        "total_reward": -53.057882473423064,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle DECREASED from 0.194 to 0.102, angular_velocity DECREASED (became more negative) from -1.579 to -1.850. Right leg remains in contact.",
+            "control_status": "plan_followed - LEFT engine executed to reduce positive angle. Angle DECREASED (0.194 \u2192 0.102) as intended. Continue with plan."
+        },
+        "control": {
+            "reflection": "Plan: LEFT engine if angle>0.05 or spin. Current angle=0.102>0.05, ang_vel=-1.85. Condition true, others false. Fire LEFT engine (1).",
+            "actions_to_execute": [
+                1
+            ]
+        }
+    },
+    "123": {
+        "action_number": 123,
+        "action": 2,
+        "reward": -1.246727429577976,
+        "is_planning_step": false,
+        "episode_step": 123,
+        "total_reward": -54.30460990300104,
+        "window_size": 10,
+        "perception": {
+            "state_description": "LEFT engine executed. Angle DECREASED from 0.102 to 0.001 (near zero), while angular_velocity DECREASED (became more negative) from -1.850 to -2.014.",
+            "control_status": "plan_followed - LEFT engine executed as planned. Angle successfully DECREASED (0.102 \u2192 0.001) toward target. Continue with plan."
+        },
+        "control": {
+            "reflection": "Failsafe: using main engine",
+            "actions_to_execute": [
+                2
+            ]
+        }
+    },
+    "124": {
+        "action_number": 124,
+        "action": 3,
+        "reward": -5.241720644966562,
+        "is_planning_step": false,
+        "episode_step": 124,
+        "total_reward": -59.5463305479676,
+        "window_size": 10,
+        "perception": {
+            "state_description": "MAIN engine fired as a failsafe. Y_velocity INCREASED (became less negative) from -0.303 to -0.230. Angle shifted from 0.001 to -0.094, and initial left leg contact was established.",
+            "control_status": "plan_deviated - Plan wanted side engine bursts to stabilize angle and position, but Control executed MAIN engine as a failsafe because of the landing proximity. Descent slowed effectively (-0.303 \u2192 -0.230) and left leg made contact. Re-evaluate plan."
+        },
+        "control": {
+            "reflection": "Plan: fire RIGHT engine to counter leftward drift and move toward x=0. Current x=-0.716, x_vel=-1.408 (moving left), angle=-0.094 (tilted left). Condition 3 true; choose RIGHT engine (3).",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    },
+    "125": {
+        "action_number": 125,
+        "action": 3,
+        "reward": -100,
+        "is_planning_step": false,
+        "episode_step": 125,
+        "total_reward": -159.5463305479676,
+        "window_size": 10,
+        "perception": {
+            "state_description": "RIGHT engine fired. X_velocity INCREASED (became less negative) from -1.408 to -1.353. Angle changed from -0.094 to -0.189, and angular_velocity slightly improved from -1.905 to -1.891.",
+            "control_status": "plan_followed - RIGHT engine executed as planned to counter leftward drift (x_vel -1.408 \u2192 -1.353). While x_velocity improved, angle INCREASED away from zero (-0.094 \u2192 -0.189). Continue with plan to center position."
+        },
+        "control": {
+            "reflection": "Plan: fire RIGHT engine to counter leftward drift. Current x=-0.73, x_vel=-1.35 (moving left), angle=-0.189, angular_vel=-1.89. Condition 3 true; choose RIGHT engine (3).",
+            "actions_to_execute": [
+                3
+            ]
+        }
+    }
+}

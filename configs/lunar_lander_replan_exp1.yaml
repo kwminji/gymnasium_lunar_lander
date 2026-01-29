@@ -1,0 +1,49 @@
+agent:
+  use_multi_agent: false
+  use_3agent: false
+  use_3agent_replan: true  # Enable replanning mode
+  action_rate: 1
+
+  # Replanning configuration
+  replan_interval: 10  # Experiment 1: Replan every 10 steps
+  plan_horizon: 10     # Plan 10 actions ahead
+
+  # Plan history configuration
+  use_plan_window: false  # Case 1: Use only last_plan (set to true for Case 2: last_plan + last_plan_window)
+  plan_window_size: 10    # Maximum number of previous plans to keep (only used if use_plan_window=true)
+
+  perception_agent:
+    model: 'google/gemini-3-flash-preview'
+    temperature: 0.0
+    history: 3
+    max_tokens: 1024
+    use_image_only: false
+
+  planning_agent:
+    model: 'openai/gpt-oss-120b'
+    temperature: 0.0
+    history: 3
+    max_tokens: 4048
+    reasoning_effort: null
+
+  control_agent:
+    model: 'openai/gpt-oss-20b'
+    temperature: 0.0
+    history: 3
+    max_tokens: 1024
+    reasoning_effort: null
+
+environment:
+  name: 'LunarLanderLLM-v3'
+  kwargs: null
+
+experiment:
+  parent: 'experiments'
+  name: 'lunar_replan_exp1_interval10'
+  use_datetime: true
+  seed: 42
+  save_gif: true
+  show_window: false
+  gif_fps: 30
+  num_runs: 2
+  verbose: true
