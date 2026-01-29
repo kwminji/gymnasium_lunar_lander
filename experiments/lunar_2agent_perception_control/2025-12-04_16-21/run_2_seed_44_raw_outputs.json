@@ -1,0 +1,706 @@
+{
+    "1": {
+        "perception_reflection": "Ascending so do nothing",
+        "perception_action": 0,
+        "control_reflection": "Ascending, stable, do nothing",
+        "control_action": 0,
+        "reflection": "Ascending, stable, do nothing",
+        "action": 0
+    },
+    "2": {
+        "perception_reflection": "Ascending so do nothing",
+        "perception_action": 0,
+        "control_reflection": "Ascending, safe, do nothing",
+        "control_action": 0,
+        "reflection": "Ascending, safe, do nothing",
+        "action": 0
+    },
+    "3": {
+        "perception_reflection": "Ascending so do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "4": {
+        "perception_reflection": "Ascending so do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "5": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "6": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "7": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "8": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "9": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "10": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "11": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "12": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Ascending, no action needed",
+        "control_action": 0,
+        "reflection": "Ascending, no action needed",
+        "action": 0
+    },
+    "13": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "14": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "15": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "16": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "17": {
+        "perception_reflection": "Ascending, do nothing",
+        "perception_action": 0,
+        "control_reflection": "Accept ascending do nothing",
+        "control_action": 0,
+        "reflection": "Accept ascending do nothing",
+        "action": 0
+    },
+    "18": {
+        "perception_reflection": "Slightly tilted left, need to correct",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct with left engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct with left engine",
+        "action": 1
+    },
+    "19": {
+        "perception_reflection": "Slightly tilted left, needs left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct with left engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct with left engine",
+        "action": 1
+    },
+    "20": {
+        "perception_reflection": "Slightly tilted left, needs left engine",
+        "perception_action": 1,
+        "control_reflection": "Accept perception correct left tilt",
+        "control_action": 1,
+        "reflection": "Accept perception correct left tilt",
+        "action": 1
+    },
+    "21": {
+        "perception_reflection": "Slightly tilted left, needs left engine",
+        "perception_action": 1,
+        "control_reflection": "Accept perception left tilt correction",
+        "control_action": 1,
+        "reflection": "Accept perception left tilt correction",
+        "action": 1
+    },
+    "22": {
+        "perception_reflection": "Tilted left slightly, continue left engine",
+        "perception_action": 1,
+        "control_reflection": "Angle within limits, coast",
+        "control_action": 0,
+        "reflection": "Angle within limits, coast",
+        "action": 0
+    },
+    "23": {
+        "perception_reflection": "Tilted left slightly, continue left engine",
+        "perception_action": 1,
+        "control_reflection": "Wrong engine for left tilt",
+        "control_action": 3,
+        "reflection": "Wrong engine for left tilt",
+        "action": 3
+    },
+    "24": {
+        "perception_reflection": "Tilted left, continue left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "25": {
+        "perception_reflection": "Tilted left, continue left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "26": {
+        "perception_reflection": "Tilted left, continuing left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "27": {
+        "perception_reflection": "Tilted left, continuing left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "28": {
+        "perception_reflection": "Tilted right, continue right control",
+        "perception_action": 3,
+        "control_reflection": "Tilted right correct engine",
+        "control_action": 3,
+        "reflection": "Tilted right correct engine",
+        "action": 3
+    },
+    "29": {
+        "perception_reflection": "Tilted left, use left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "30": {
+        "perception_reflection": "Tilted left, use left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "31": {
+        "perception_reflection": "Tilted left, use left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "32": {
+        "perception_reflection": "Tilted left, use left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "33": {
+        "perception_reflection": "Tilted left, use left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "34": {
+        "perception_reflection": "Tilted left, use left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "35": {
+        "perception_reflection": "Tilted left, use left engine",
+        "perception_action": 1,
+        "control_reflection": "Accept left tilt correction",
+        "control_action": 1,
+        "reflection": "Accept left tilt correction",
+        "action": 1
+    },
+    "36": {
+        "perception_reflection": "Tilted left, use left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "37": {
+        "perception_reflection": "Tilted left, use left engine",
+        "perception_action": 1,
+        "control_reflection": "Tilt left correct engine",
+        "control_action": 1,
+        "reflection": "Tilt left correct engine",
+        "action": 1
+    },
+    "38": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Right of center correct engine",
+        "control_action": 1,
+        "reflection": "Right of center correct engine",
+        "action": 1
+    },
+    "39": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Right of center correct engine",
+        "control_action": 1,
+        "reflection": "Right of center correct engine",
+        "action": 1
+    },
+    "40": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Accept recommendation",
+        "control_action": 1,
+        "reflection": "Accept recommendation",
+        "action": 1
+    },
+    "41": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Right of center correct engine",
+        "control_action": 1,
+        "reflection": "Right of center correct engine",
+        "action": 1
+    },
+    "42": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "43": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "44": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "45": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "46": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "47": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "48": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "49": {
+        "perception_reflection": "Right of center use left engine",
+        "perception_action": 1,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "50": {
+        "perception_reflection": "Right of center use left",
+        "perception_action": 1,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "51": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Tilted right use right",
+        "control_action": 3,
+        "reflection": "Tilted right use right",
+        "action": 3
+    },
+    "52": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "...",
+        "control_action": 3,
+        "reflection": "...",
+        "action": 3
+    },
+    "53": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "54": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "55": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "56": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "57": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "58": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "59": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "60": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "61": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "62": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "63": {
+        "perception_reflection": "Tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "64": {
+        "perception_reflection": "Fast descent and tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Tilted right correct engine",
+        "control_action": 3,
+        "reflection": "Tilted right correct engine",
+        "action": 3
+    },
+    "65": {
+        "perception_reflection": "Fast descent and tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Tilt right correct engine",
+        "control_action": 3,
+        "reflection": "Tilt right correct engine",
+        "action": 3
+    },
+    "66": {
+        "perception_reflection": "Fast descent and tilted right use right engine",
+        "perception_action": 3,
+        "control_reflection": "Tilt right correct engine",
+        "control_action": 3,
+        "reflection": "Tilt right correct engine",
+        "action": 3
+    },
+    "67": {
+        "perception_reflection": "Fast descent, tilted right, use right engine",
+        "perception_action": 3,
+        "control_reflection": "Accept tilt correction",
+        "control_action": 3,
+        "reflection": "Accept tilt correction",
+        "action": 3
+    },
+    "68": {
+        "perception_reflection": "Fast descent, tilted right, use right engine",
+        "perception_action": 3,
+        "control_reflection": "Crash prevention overrides tilt",
+        "control_action": 2,
+        "reflection": "Crash prevention overrides tilt",
+        "action": 2
+    },
+    "69": {
+        "perception_reflection": "Fast descent, tilted right, use main engine",
+        "perception_action": 2,
+        "control_reflection": "Angle correction before main",
+        "control_action": 3,
+        "reflection": "Angle correction before main",
+        "action": 3
+    },
+    "70": {
+        "perception_reflection": "Fast descent, tilted right, use main engine",
+        "perception_action": 2,
+        "control_reflection": "Angle correction before main",
+        "control_action": 3,
+        "reflection": "Angle correction before main",
+        "action": 3
+    },
+    "71": {
+        "perception_reflection": "Fast descent, continue angle fix with main",
+        "perception_action": 2,
+        "control_reflection": "Angle fix use side engine",
+        "control_action": 3,
+        "reflection": "Angle fix use side engine",
+        "action": 3
+    },
+    "72": {
+        "perception_reflection": "Fast descent, continue angle fix with main",
+        "perception_action": 2,
+        "control_reflection": "Angle fix use side engine",
+        "control_action": 3,
+        "reflection": "Angle fix use side engine",
+        "action": 3
+    },
+    "73": {
+        "perception_reflection": "Fast descent, continue angle fix with main",
+        "perception_action": 2,
+        "control_reflection": "Angle fix use side engine",
+        "control_action": 1,
+        "reflection": "Angle fix use side engine",
+        "action": 1
+    },
+    "74": {
+        "perception_reflection": "Fast descent, continue main engine use",
+        "perception_action": 2,
+        "control_reflection": "Fast descent use main",
+        "control_action": 2,
+        "reflection": "Fast descent use main",
+        "action": 2
+    },
+    "75": {
+        "perception_reflection": "Fast descent, continue main engine use",
+        "perception_action": 2,
+        "control_reflection": "Fast descent near ground use main",
+        "control_action": 2,
+        "reflection": "Fast descent near ground use main",
+        "action": 2
+    },
+    "76": {
+        "perception_reflection": "Fast descent, continue main engine use",
+        "perception_action": 2,
+        "control_reflection": "Fast descent likely needs main",
+        "control_action": 2,
+        "reflection": "Fast descent likely needs main",
+        "action": 2
+    },
+    "77": {
+        "perception_reflection": "Fast descent, continue main engine use",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "78": {
+        "perception_reflection": "Fast descent, continue main engine use",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "79": {
+        "perception_reflection": "Fast descent, continue main engine use",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    },
+    "80": {
+        "perception_reflection": "Fast descent, continue main engine use",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "81": {
+        "perception_reflection": "Fast descent, continue main engine use",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "82": {
+        "perception_reflection": "Fast descent, continue main engine use",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data",
+        "control_action": 0,
+        "reflection": "Insufficient data",
+        "action": 0
+    },
+    "83": {
+        "perception_reflection": "Deteriotating descent, use main engine",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data",
+        "control_action": 0,
+        "reflection": "Insufficient data",
+        "action": 0
+    },
+    "84": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data",
+        "control_action": 0,
+        "reflection": "Insufficient data",
+        "action": 0
+    },
+    "85": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data to decide",
+        "control_action": 0,
+        "reflection": "Insufficient data to decide",
+        "action": 0
+    },
+    "86": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data",
+        "control_action": 0,
+        "reflection": "Insufficient data",
+        "action": 0
+    },
+    "87": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, default coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, default coast",
+        "action": 0
+    },
+    "88": {
+        "perception_reflection": "Fast descent use main",
+        "perception_action": 2,
+        "control_reflection": "Insufficient data, coast",
+        "control_action": 0,
+        "reflection": "Insufficient data, coast",
+        "action": 0
+    }
+}
